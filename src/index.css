@@ -21,6 +21,13 @@
   --brand-500: #4B726B;
   --brand-600: #395953;
   --brand-700: #28403C;
+
+  /* Note / Sketchbook Editorial Accents (Light Mode) */
+  --note-coral: #E07A5F;
+  --note-lime: #88B04B;
+  --note-ring: #4B726B;
+  --note-tape-sage: rgba(136, 189, 164, 0.55);
+  --note-tape-lavender: rgba(168, 164, 214, 0.5);
 }
 
 .dark {
@@ -42,6 +49,13 @@
   --brand-500: #60A5FA;
   --brand-600: #3B82F6;
   --brand-700: #2563EB;
+
+  /* Note / Sketchbook Editorial Accents (Dark Mode) */
+  --note-coral: #F29E86;
+  --note-lime: #A8CF6F;
+  --note-ring: #93C5FD;
+  --note-tape-sage: rgba(147, 197, 253, 0.32);
+  --note-tape-lavender: rgba(196, 181, 253, 0.3);
 }
 
 @theme {
@@ -50,6 +64,7 @@
   --font-vietnam: "Be Vietnam Pro", sans-serif;
   --font-serif: "Playfair Display", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-note: "Patrick Hand", cursive;
   --font-brand: "Pacifico", cursive;
   --font-calligraphy: "Pacifico", cursive;
 

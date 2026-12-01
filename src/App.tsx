@@ -900,25 +900,34 @@ export default function App() {
                                       }
                             }
                             onClick={(e) => e.stopPropagation()}
-                            className="relative w-full max-w-[420px] bg-white dark:bg-card-dark rounded-t-3xl sm:rounded-2xl shadow-2xl border-t sm:border border-slate-100 dark:border-slate-800 max-h-[92vh] sm:max-h-[90vh] overflow-y-auto cursor-default z-10"
+                            className="relative w-full max-w-[420px] bg-bg-base rounded-t-3xl sm:rounded-3xl shadow-2xl border-t sm:border border-slate-200 cursor-default z-10"
                         >
+                            {/* Translucent Washi Tape Strip at Top Center (Desktop Note Accent) */}
+                            <div
+                                className="hidden sm:block absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-[2px] -rotate-1 pointer-events-none z-30"
+                                style={{
+                                    backgroundColor: "var(--note-tape-sage)",
+                                }}
+                            />
                             <button
                                 type="button"
                                 onClick={() => setAuthModalOpen(false)}
-                                className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 p-1.5 rounded-full transition-all cursor-pointer flex items-center justify-center z-20"
+                                className="absolute top-4 right-4 bg-white border border-slate-200 text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:border-brand-300 p-1.5 rounded-full transition-all cursor-pointer flex items-center justify-center z-20"
                                 title="Đóng"
                             >
                                 <X className="w-4 h-4" />
                             </button>
-                            <Auth
-                                onLogin={handleLogin}
-                                initialRole="student"
-                                initialMode={authMode}
-                                initialUsername={authPrefillUsername}
-                                onOpenContactModal={() =>
-                                    setGlobalContactModalOpen(true)
-                                }
-                            />
+                            <div className="max-h-[92vh] sm:max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl no-scrollbar">
+                                <Auth
+                                    onLogin={handleLogin}
+                                    initialRole="student"
+                                    initialMode={authMode}
+                                    initialUsername={authPrefillUsername}
+                                    onOpenContactModal={() =>
+                                        setGlobalContactModalOpen(true)
+                                    }
+                                />
+                            </div>
                         </motion.div>
                     </div>
                 )}
@@ -1451,89 +1460,151 @@ export default function App() {
                             className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs cursor-pointer"
                         />
                         <motion.div
-                            initial={{ opacity: 0, scale: 0.92, y: 12 }}
+                            initial={{ opacity: 0, scale: 0.94, y: 12 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.92, y: 12 }}
+                            exit={{ opacity: 0, scale: 0.94, y: 12 }}
                             transition={{
                                 type: "spring",
                                 damping: 26,
                                 stiffness: 320,
                             }}
                             onClick={(e) => e.stopPropagation()}
-                            className="bg-white rounded-2xl p-6 w-full max-w-xs border border-slate-100 shadow-2xl text-center space-y-4 relative cursor-default z-10"
+                            className="relative w-full max-w-xs bg-bg-base rounded-3xl border border-slate-200 shadow-2xl cursor-default z-10"
                         >
+                            {/* Translucent Washi Tape Strip at Top Center */}
+                            <div
+                                className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-5 rounded-[2px] -rotate-1 pointer-events-none z-30"
+                                style={{
+                                    backgroundColor: "var(--note-tape-sage)",
+                                }}
+                            />
+
                             {/* Close button X */}
                             <button
                                 type="button"
                                 onClick={() => setGlobalContactModalOpen(false)}
-                                className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 hover:bg-slate-100 p-1 rounded-full transition-all cursor-pointer flex items-center justify-center"
+                                className="absolute top-3.5 right-3.5 bg-white border border-slate-200 text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:border-brand-300 p-1.5 rounded-full transition-all cursor-pointer flex items-center justify-center z-20"
                                 title="Đóng"
                             >
                                 <X className="w-3.5 h-3.5" />
                             </button>
 
-                            <div className="w-20 h-20 bg-amber-50 text-amber-600 rounded-full flex items-center justify-center mx-auto mt-2">
-                                <div className="w-full h-full rounded-full overflow-hidden border-4 border-white shadow-lg relative z-10 bg-amber-50">
-                                    <img
-                                        src="/images/trang.jpg"
-                                        alt="Cô Trang"
-                                        className="w-full h-full object-cover"
-                                    />
+                            <div className="relative overflow-hidden rounded-3xl p-6 text-center space-y-4">
+                                {/* Subtle Fading Dot-Grid Texture */}
+                                <div
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-0 opacity-65 dark:opacity-45"
+                                    style={{
+                                        backgroundImage:
+                                            "radial-gradient(var(--border-secondary) 1.1px, transparent 1.1px)",
+                                        backgroundSize: "18px 18px",
+                                        WebkitMaskImage:
+                                            "linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 45%, rgba(0,0,0,0) 80%)",
+                                        maskImage:
+                                            "linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 45%, rgba(0,0,0,0) 80%)",
+                                    }}
+                                />
+
+                                <div className="relative z-10 space-y-4">
+                                    {/* Circular Teacher Avatar with Hand-Drawn Ring */}
+                                    <div className="relative inline-flex items-center justify-center mt-1">
+                                        <svg
+                                            viewBox="0 0 96 96"
+                                            className="absolute -inset-2 w-[calc(100%+16px)] h-[calc(100%+16px)] pointer-events-none"
+                                            fill="none"
+                                            aria-hidden="true"
+                                        >
+                                            <ellipse
+                                                cx="48"
+                                                cy="48"
+                                                rx="44"
+                                                ry="43"
+                                                stroke="var(--note-ring)"
+                                                strokeWidth="1.4"
+                                                transform="rotate(-8 48 48)"
+                                            />
+                                        </svg>
+                                        <div className="w-20 h-20 rounded-full p-1.5 bg-brand-100/80 dark:bg-brand-100/40">
+                                            <img
+                                                src="/images/trang.jpg"
+                                                alt="Cô Trang"
+                                                className="w-full h-full rounded-full object-cover border border-white dark:border-slate-700"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    {/* Serif Title with Coral Underline + Handwritten Subtitle */}
+                                    <div className="space-y-1">
+                                        <div className="inline-block">
+                                            <h3 className="font-serif font-bold text-2xl text-brand-600 dark:text-brand-300 tracking-tight leading-tight">
+                                                Liên hệ cô Trang.
+                                            </h3>
+                                            <svg
+                                                viewBox="0 0 160 10"
+                                                className="w-36 h-2.5 mx-auto mt-0.5"
+                                                fill="none"
+                                                aria-hidden="true"
+                                            >
+                                                <path
+                                                    d="M3 5 C48 2, 114 3, 157 5"
+                                                    stroke="var(--note-coral)"
+                                                    strokeWidth="2"
+                                                    strokeLinecap="round"
+                                                />
+                                            </svg>
+                                        </div>
+                                        <p className="font-note text-base text-slate-500 dark:text-slate-400">
+                                            Chọn phương thức liên hệ thuận tiện
+                                            nhất ✎
+                                        </p>
+                                    </div>
+
+                                    {/* Contact Channels List */}
+                                    <div className="flex flex-col gap-2 pt-1 text-left">
+                                        <a
+                                            href="https://zalo.me/0914765601"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="group w-full px-3.5 py-2.5 bg-white hover:border-brand-300 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center justify-between transition-all duration-200 hover:scale-[1.01] cursor-pointer"
+                                        >
+                                            <span>Zalo (Cô Trang)</span>
+                                            <span className="text-[11px] font-semibold text-brand-600 dark:text-brand-300 group-hover:translate-x-0.5 transition-transform">
+                                                Mở Zalo →
+                                            </span>
+                                        </a>
+                                        <a
+                                            href="https://m.me/nguyen.trang.724265"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="group w-full px-3.5 py-2.5 bg-white hover:border-brand-300 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center justify-between transition-all duration-200 hover:scale-[1.01] cursor-pointer"
+                                        >
+                                            <span>Messenger</span>
+                                            <span className="text-[11px] font-semibold text-brand-600 dark:text-brand-300 group-hover:translate-x-0.5 transition-transform">
+                                                Mở chat →
+                                            </span>
+                                        </a>
+                                        <a
+                                            href="https://www.facebook.com/nguyen.trang.724265"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="group w-full px-3.5 py-2.5 bg-white hover:border-brand-300 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center justify-between transition-all duration-200 hover:scale-[1.01] cursor-pointer"
+                                        >
+                                            <span>Facebook Cô Trang</span>
+                                            <span className="text-[11px] font-semibold text-brand-600 dark:text-brand-300 group-hover:translate-x-0.5 transition-transform">
+                                                Ghé thăm →
+                                            </span>
+                                        </a>
+                                        <a
+                                            href="tel:0914765601"
+                                            className="group w-full px-3.5 py-2.5 bg-white hover:border-brand-300 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center justify-between transition-all duration-200 hover:scale-[1.01] cursor-pointer"
+                                        >
+                                            <span>Phone / SĐT</span>
+                                            <span className="text-[11px] font-semibold text-brand-600 dark:text-brand-300 group-hover:translate-x-0.5 transition-transform">
+                                                Gọi ngay →
+                                            </span>
+                                        </a>
+                                    </div>
                                 </div>
-                            </div>
-
-                            <div className="space-y-1.5">
-                                <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
-                                    Liên hệ cô Trang
-                                </h3>
-                                <p className="text-[11px] text-slate-400">
-                                    Chọn phương thức liên hệ thuận tiện nhất:
-                                </p>
-                            </div>
-
-                            <div className="flex flex-col gap-2 pt-1 text-left">
-                                <a
-                                    href="https://zalo.me/0914765601"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="w-full px-3 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-100 rounded-lg text-xs font-semibold text-slate-700 flex items-center justify-between transition-colors cursor-pointer"
-                                >
-                                    <span>Zalo (Cô Trang)</span>
-                                    <span className="text-[10px] text-slate-400 font-normal">
-                                        Mở Zalo →
-                                    </span>
-                                </a>
-                                <a
-                                    href="https://m.me/nguyen.trang.724265"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="w-full px-3 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-100 rounded-lg text-xs font-semibold text-slate-700 flex items-center justify-between transition-colors cursor-pointer"
-                                >
-                                    <span>Messenger</span>
-                                    <span className="text-[10px] text-slate-400 font-normal">
-                                        Mở chat →
-                                    </span>
-                                </a>
-                                <a
-                                    href="https://www.facebook.com/nguyen.trang.724265"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="w-full px-3 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-100 rounded-lg text-xs font-semibold text-slate-700 flex items-center justify-between transition-colors cursor-pointer"
-                                >
-                                    <span>Facebook Cô Trang</span>
-                                    <span className="text-[10px] text-slate-400 font-normal">
-                                        Ghé thăm →
-                                    </span>
-                                </a>
-                                <a
-                                    href="tel:0914765601"
-                                    className="w-full px-3 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-100 rounded-lg text-xs font-semibold text-slate-700 flex items-center justify-between transition-colors cursor-pointer"
-                                >
-                                    <span>Phone / SĐT</span>
-                                    <span className="text-[10px] text-slate-400 font-normal">
-                                        Gọi ngay →
-                                    </span>
-                                </a>
                             </div>
                         </motion.div>
                     </div>
@@ -1541,171 +1612,258 @@ export default function App() {
             </AnimatePresence>
 
             {/* Global Bug Report Modal */}
-            {globalBugModalOpen && (
-                <div
-                    onClick={() => {
-                        setGlobalBugModalOpen(false);
-                        setBugSubmitted(false);
-                    }}
-                    className="fixed inset-0 bg-slate-950/20 backdrop-blur-xs flex items-center justify-center z-[100] animate-in fade-in duration-200 cursor-pointer"
-                >
-                    <div
-                        onClick={(e) => e.stopPropagation()}
-                        className="bg-white rounded-2xl p-6 w-full max-w-sm border border-slate-100 shadow-2xl text-center space-y-4 animate-in fade-in zoom-in-95 duration-150 relative cursor-default"
-                    >
-                        {/* Close button X */}
-                        <button
-                            type="button"
+            <AnimatePresence>
+                {globalBugModalOpen && (
+                    <div className="fixed inset-0 flex items-center justify-center p-4 z-[100]">
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.2 }}
                             onClick={() => {
                                 setGlobalBugModalOpen(false);
                                 setBugSubmitted(false);
                             }}
-                            className="absolute top-4 right-4 text-slate-400 hover:text-slate-655 hover:bg-slate-100 p-1 rounded-full transition-all cursor-pointer flex items-center justify-center"
-                            title="Đóng"
+                            className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs cursor-pointer"
+                        />
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.94, y: 12 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.94, y: 12 }}
+                            transition={{
+                                type: "spring",
+                                damping: 26,
+                                stiffness: 320,
+                            }}
+                            onClick={(e) => e.stopPropagation()}
+                            className="relative w-full max-w-sm bg-bg-base rounded-3xl border border-slate-200 shadow-2xl cursor-default z-10"
                         >
-                            <X className="w-3.5 h-3.5" />
-                        </button>
+                            {/* Translucent Washi Tape Strip at Top Center */}
+                            <div
+                                className="absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-5 rounded-[2px] rotate-1 pointer-events-none z-30"
+                                style={{
+                                    backgroundColor:
+                                        "var(--note-tape-lavender)",
+                                }}
+                            />
 
-                        {bugSubmitted ? (
-                            <div className="text-center space-y-4 py-4">
-                                <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
-                                    <CheckCircle2 className="w-6 h-6 animate-bounce" />
-                                </div>
-                                <div className="space-y-1.5">
-                                    <h3 className="text-sm font-bold text-slate-800">
-                                        Gửi thành công!
-                                    </h3>
-                                    <p className="text-[11px] text-slate-500 leading-relaxed px-2 font-medium">
-                                        Cảm ơn đóng góp của bạn! Thông tin lỗi
-                                        đã được ghi nhận để kiểm tra và sửa đổi
-                                        sớm nhất.
-                                    </p>
-                                </div>
-                                <div className="pt-2">
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            setGlobalBugModalOpen(false);
-                                            setBugSubmitted(false);
-                                            setBugTitle("");
-                                            setBugContent("");
-                                        }}
-                                        className="w-full py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition-colors cursor-pointer"
-                                    >
-                                        Đóng lại
-                                    </button>
+                            {/* Close button X */}
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setGlobalBugModalOpen(false);
+                                    setBugSubmitted(false);
+                                }}
+                                className="absolute top-3.5 right-3.5 bg-white border border-slate-200 text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:border-brand-300 p-1.5 rounded-full transition-all cursor-pointer flex items-center justify-center z-20"
+                                title="Đóng"
+                            >
+                                <X className="w-3.5 h-3.5" />
+                            </button>
+
+                            <div className="relative overflow-hidden rounded-3xl p-6">
+                                {/* Subtle Fading Dot-Grid Texture */}
+                                <div
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-0 opacity-65 dark:opacity-45"
+                                    style={{
+                                        backgroundImage:
+                                            "radial-gradient(var(--border-secondary) 1.1px, transparent 1.1px)",
+                                        backgroundSize: "18px 18px",
+                                        WebkitMaskImage:
+                                            "linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 45%, rgba(0,0,0,0) 80%)",
+                                        maskImage:
+                                            "linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 45%, rgba(0,0,0,0) 80%)",
+                                    }}
+                                />
+
+                                <div className="relative z-10">
+                                    {bugSubmitted ? (
+                                        <div className="text-center space-y-4 py-4">
+                                            <div className="w-12 h-12 bg-brand-100 text-brand-600 dark:text-brand-300 rounded-2xl flex items-center justify-center mx-auto">
+                                                <CheckCircle2 className="w-6 h-6" />
+                                            </div>
+                                            <div className="space-y-1.5">
+                                                <div className="inline-block">
+                                                    <h3 className="font-serif font-bold text-2xl text-brand-600 dark:text-brand-300 tracking-tight">
+                                                        Gửi thành công.
+                                                    </h3>
+                                                    <svg
+                                                        viewBox="0 0 140 10"
+                                                        className="w-32 h-2.5 mx-auto mt-0.5"
+                                                        fill="none"
+                                                        aria-hidden="true"
+                                                    >
+                                                        <path
+                                                            d="M3 5 C42 2, 100 3, 137 5"
+                                                            stroke="var(--note-coral)"
+                                                            strokeWidth="2"
+                                                            strokeLinecap="round"
+                                                        />
+                                                    </svg>
+                                                </div>
+                                                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed px-2 font-medium">
+                                                    Cảm ơn đóng góp của bạn!
+                                                    Thông tin lỗi đã được ghi
+                                                    nhận để kiểm tra và sửa đổi
+                                                    sớm nhất.
+                                                </p>
+                                            </div>
+                                            <div className="pt-2">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setGlobalBugModalOpen(
+                                                            false,
+                                                        );
+                                                        setBugSubmitted(false);
+                                                        setBugTitle("");
+                                                        setBugContent("");
+                                                    }}
+                                                    className="w-full py-2.5 bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold rounded-xl transition-all duration-200 hover:scale-[1.01] cursor-pointer"
+                                                >
+                                                    Đóng lại
+                                                </button>
+                                            </div>
+                                        </div>
+                                    ) : (
+                                        <form
+                                            onSubmit={async (e) => {
+                                                e.preventDefault();
+                                                if (
+                                                    !bugTitle.trim() ||
+                                                    !bugContent.trim()
+                                                ) {
+                                                    return;
+                                                }
+                                                try {
+                                                    const fullDesc = `Tiêu đề: ${bugTitle.trim()}\n\nChi tiết: ${bugContent.trim()}`;
+                                                    await submitBugReport(
+                                                        bugSenderName.trim() ||
+                                                            "Ẩn danh",
+                                                        fullDesc,
+                                                    );
+                                                    setBugSubmitted(true);
+                                                } catch (err: any) {
+                                                    alert(
+                                                        "Lỗi khi gửi báo cáo: " +
+                                                            (err.message ||
+                                                                err),
+                                                    );
+                                                }
+                                            }}
+                                            className="space-y-4"
+                                        >
+                                            {/* Serif Header with Coral Underline */}
+                                            <div className="space-y-1 text-left">
+                                                <div className="inline-block">
+                                                    <h3 className="font-serif font-bold text-2xl text-brand-600 dark:text-brand-300 tracking-tight leading-tight">
+                                                        Báo cáo lỗi hệ thống.
+                                                    </h3>
+                                                    <svg
+                                                        viewBox="0 0 180 10"
+                                                        className="w-40 h-2.5 mt-0.5"
+                                                        fill="none"
+                                                        aria-hidden="true"
+                                                    >
+                                                        <path
+                                                            d="M2 5 C54 2, 126 3, 178 5"
+                                                            stroke="var(--note-coral)"
+                                                            strokeWidth="2"
+                                                            strokeLinecap="round"
+                                                        />
+                                                    </svg>
+                                                </div>
+                                                <p className="font-note text-base text-slate-500 dark:text-slate-400">
+                                                    Ghi lại lỗi bạn gặp để cô
+                                                    Trang hỗ trợ sớm nhé ✎
+                                                </p>
+                                            </div>
+
+                                            <div className="space-y-3 text-left">
+                                                <div className="space-y-1.5">
+                                                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                                                        Tiêu đề lỗi
+                                                    </label>
+                                                    <input
+                                                        type="text"
+                                                        value={bugTitle}
+                                                        onChange={(e) =>
+                                                            setBugTitle(
+                                                                e.target.value,
+                                                            )
+                                                        }
+                                                        placeholder="Ví dụ: Lỗi hiển thị công thức Toán ở câu số 5"
+                                                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all"
+                                                        required
+                                                    />
+                                                </div>
+
+                                                <div className="space-y-1.5">
+                                                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                                                        Tên người gửi
+                                                    </label>
+                                                    <input
+                                                        type="text"
+                                                        value={bugSenderName}
+                                                        onChange={(e) =>
+                                                            setBugSenderName(
+                                                                e.target.value,
+                                                            )
+                                                        }
+                                                        placeholder="Nhập họ và tên của bạn nếu muốn"
+                                                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all"
+                                                        required
+                                                    />
+                                                </div>
+
+                                                <div className="space-y-1.5">
+                                                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                                                        Chi tiết lỗi gặp phải
+                                                    </label>
+                                                    <textarea
+                                                        rows={3}
+                                                        value={bugContent}
+                                                        onChange={(e) =>
+                                                            setBugContent(
+                                                                e.target.value,
+                                                            )
+                                                        }
+                                                        placeholder="Mô tả chi tiết lỗi để cô Trang hỗ trợ bạn tốt nhất..."
+                                                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all resize-none"
+                                                        required
+                                                    />
+                                                </div>
+                                            </div>
+
+                                            {/* Lời cảm ơn */}
+                                            <p className="font-note text-sm text-slate-500 dark:text-slate-400 text-left flex items-center gap-1.5">
+                                                <img
+                                                    src="/icons/sakura.png"
+                                                    alt=""
+                                                    className="w-3.5 h-3.5 object-contain inline-block"
+                                                />
+                                                <span>
+                                                    Lời cảm ơn: Cảm ơn bạn rất
+                                                    nhiều!
+                                                </span>
+                                            </p>
+
+                                            <div className="pt-1">
+                                                <button
+                                                    type="submit"
+                                                    className="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-sm font-bold transition-all duration-200 hover:scale-[1.01] active:scale-[0.98] cursor-pointer"
+                                                >
+                                                    Gửi báo cáo
+                                                </button>
+                                            </div>
+                                        </form>
+                                    )}
                                 </div>
                             </div>
-                        ) : (
-                            <form
-                                onSubmit={async (e) => {
-                                    e.preventDefault();
-                                    if (
-                                        !bugTitle.trim() ||
-                                        !bugContent.trim()
-                                    ) {
-                                        return;
-                                    }
-                                    try {
-                                        const fullDesc = `Tiêu đề: ${bugTitle.trim()}\n\nChi tiết: ${bugContent.trim()}`;
-                                        await submitBugReport(
-                                            bugSenderName.trim() || "Ẩn danh",
-                                            fullDesc,
-                                        );
-                                        setBugSubmitted(true);
-                                    } catch (err: any) {
-                                        alert(
-                                            "Lỗi khi gửi báo cáo: " +
-                                                (err.message || err),
-                                        );
-                                    }
-                                }}
-                                className="space-y-4"
-                            >
-                                <div className="flex items-center gap-1.5 text-rose-500 dark:text-rose-400">
-                                    <span className="text-xs font-bold uppercase">
-                                        Báo cáo lỗi hệ thống
-                                    </span>
-                                    <img
-                                        src="/icons/sakura.png"
-                                        alt=""
-                                        className="w-3.5 h-3.5 object-contain inline-block"
-                                    />
-                                </div>
-
-                                <div className="space-y-3 text-left">
-                                    <div className="space-y-1">
-                                        <label className="text-[10px] font-bold text-slate-450 uppercase">
-                                            Tiêu đề lỗi
-                                        </label>
-                                        <input
-                                            type="text"
-                                            value={bugTitle}
-                                            onChange={(e) =>
-                                                setBugTitle(e.target.value)
-                                            }
-                                            placeholder="Ví dụ: Lỗi hiển thị công thức Toán ở câu số 5"
-                                            className="w-full border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-rose-100 focus:border-rose-450 outline-none bg-slate-50/30"
-                                            required
-                                        />
-                                    </div>
-
-                                    <div className="space-y-1">
-                                        <label className="text-[10px] font-bold text-slate-450 uppercase">
-                                            Tên người gửi
-                                        </label>
-                                        <input
-                                            type="text"
-                                            value={bugSenderName}
-                                            onChange={(e) =>
-                                                setBugSenderName(e.target.value)
-                                            }
-                                            placeholder="Nhập họ và tên của bạn nếu muốn"
-                                            className="w-full border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-rose-100 focus:border-rose-450 outline-none bg-slate-50/30"
-                                            required
-                                        />
-                                    </div>
-
-                                    <div className="space-y-1">
-                                        <label className="text-[10px] font-bold text-slate-450 uppercase">
-                                            Chi tiết lỗi gặp phải
-                                        </label>
-                                        <textarea
-                                            rows={3}
-                                            value={bugContent}
-                                            onChange={(e) =>
-                                                setBugContent(e.target.value)
-                                            }
-                                            placeholder="Mô tả chi tiết lỗi để cô Trang hỗ trợ bạn tốt nhất..."
-                                            className="w-full border border-slate-200 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-rose-100 focus:border-rose-450 outline-none bg-slate-50/30 resize-none"
-                                            required
-                                        />
-                                    </div>
-                                </div>
-
-                                {/* Lời cảm ơn */}
-                                <p className="text-[10px] text-slate-500 leading-normal italic text-left font-medium">
-                                    <img
-                                        src="/icons/sakura.png"
-                                        alt=""
-                                        className="w-3 h-3 object-contain inline-block align-text-bottom mr-1"
-                                    />
-                                    <span>Lời cảm ơn: Cảm ơn bạn rất nhiều!</span>
-                                </p>
-
-                                <div className="pt-1">
-                                    <button
-                                        type="submit"
-                                        className="w-full py-2 bg-rose-400 hover:bg-rose-700 text-white rounded-lg text-xs font-bold shadow-md hover:shadow-lg transition-all active:scale-[0.98] cursor-pointer"
-                                    >
-                                        Gửi báo cáo
-                                    </button>
-                                </div>
-                            </form>
-                        )}
+                        </motion.div>
                     </div>
-                </div>
-            )}
+                )}
+            </AnimatePresence>
 
         </div>
     );

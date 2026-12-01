@@ -909,19 +909,19 @@ export default function StudentDashboard({
                                     <motion.div
                                         initial={{ opacity: 0, scale: 0.99 }}
                                         animate={{ opacity: 1, scale: 1 }}
-                                        className="bg-white border-0 sm:border border-gray-100 rounded-none sm:rounded-xl p-3 sm:p-8 shadow-none sm:shadow-sm space-y-3 sm:space-y-6 flex flex-col justify-between flex-1 min-h-0 h-full"
+                                        className="bg-white dark:bg-bg-card border-0 sm:border border-gray-100 dark:border-border-primary rounded-none sm:rounded-xl p-3 sm:p-8 shadow-none sm:shadow-sm space-y-3 sm:space-y-6 flex flex-col justify-between flex-1 min-h-0 h-full"
                                     >
                                         {/* Quiz Review Header */}
-                                        <div className="flex items-center justify-between gap-2 sm:gap-3 border-b border-gray-100 pb-2.5 sm:pb-5 shrink-0">
+                                        <div className="flex items-center justify-between gap-2 sm:gap-3 border-b border-gray-100 dark:border-border-primary/60 pb-2.5 sm:pb-5 shrink-0">
                                             <div className="min-w-0 flex-1">
                                                 <div className="hidden sm:flex items-center gap-2 flex-wrap">
-                                                    <span className="text-[8px] sm:text-[9px] font-bold tracking-wider uppercase bg-brand-50 text-brand-700 border border-brand-200 px-1.5 py-0.5 rounded-md shrink-0">
+                                                    <span className="text-[8px] sm:text-[9px] font-bold tracking-wider uppercase bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-700/50 px-1.5 py-0.5 rounded-md shrink-0">
                                                         {quiz.subject} - Xem lại
                                                         bài làm
                                                     </span>
                                                 </div>
                                                 <h2
-                                                    className="text-xs sm:text-sm font-extrabold text-slate-900 mt-0 sm:mt-1 truncate"
+                                                    className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100 mt-0 sm:mt-1 truncate"
                                                     title={
                                                         reviewSubmission.quizTitle
                                                     }
@@ -932,7 +932,7 @@ export default function StudentDashboard({
 
                                             {/* Score Pill and Exit Button */}
                                             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                                                <div className="flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg border bg-brand-50 border-brand-200 text-brand-700 text-[10px] sm:text-xs font-black shrink-0">
+                                                <div className="flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg border bg-brand-50 dark:bg-brand-900/40 border-brand-200 dark:border-brand-700/50 text-brand-700 dark:text-brand-300 text-[10px] sm:text-xs font-black shrink-0">
                                                     <span>
                                                         <span className="hidden sm:inline">
                                                             Điểm số:{" "}
@@ -954,7 +954,7 @@ export default function StudentDashboard({
                                                             onNavigate("/");
                                                         }
                                                     }}
-                                                    className="px-2.5 py-1 sm:px-3 sm:py-1.5 bg-slate-800 hover:bg-slate-900 active:scale-95 text-white font-bold text-[10px] sm:text-xs rounded-lg flex items-center gap-1 transition-all cursor-pointer shadow-xs shrink-0"
+                                                    className="px-2.5 py-1 sm:px-3 sm:py-1.5 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 active:scale-95 text-white font-bold text-[10px] sm:text-xs rounded-lg flex items-center gap-1 transition-all cursor-pointer shadow-xs shrink-0"
                                                 >
                                                     <ChevronLeft className="w-3.5 h-3.5" />
                                                     <span>Thoát</span>
@@ -1005,14 +1005,14 @@ export default function StudentDashboard({
                                             }}
                                         >
                                             {/* Question Box Card */}
-                                            <div className="bg-bg-base dark:bg-bg-card border border-border-primary dark:border-slate-800 rounded-lg sm:rounded-xl p-3 sm:p-6 space-y-3 sm:space-y-4">
+                                            <div className="bg-bg-base dark:bg-slate-900/60 border border-border-primary dark:border-border-primary rounded-lg sm:rounded-xl p-3 sm:p-6 space-y-3 sm:space-y-4">
                                                 {q.sectionTitle && (
-                                                    <div className="text-[10px] font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded border border-brand-200 inline-block uppercase tracking-wider">
+                                                    <div className="text-[10px] font-bold text-brand-700 dark:text-brand-300 bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 rounded border border-brand-200 dark:border-brand-700/50 inline-block uppercase tracking-wider">
                                                         {q.sectionTitle}
                                                     </div>
                                                 )}
                                                 <h3
-                                                    className="font-semibold text-slate-900 leading-relaxed overflow-x-auto [&_img]:mx-auto [&_img]:block [&_img]:my-4"
+                                                    className="font-semibold text-slate-900 dark:text-slate-100 leading-relaxed overflow-x-auto [&_img]:mx-auto [&_img]:block [&_img]:my-4"
                                                     style={{
                                                         fontSize: `${fontSize + 1}px`,
                                                     }}
@@ -1053,9 +1053,9 @@ export default function StudentDashboard({
                                                                             );
 
                                                                         let borderStyle =
-                                                                            "border-gray-200 text-slate-700 bg-white";
+                                                                            "border-gray-200 dark:border-border-primary text-slate-700 dark:text-slate-200 bg-white dark:bg-bg-card";
                                                                         let letterCircleStyle =
-                                                                            "bg-slate-100 text-slate-500";
+                                                                            "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400";
                                                                         let badge =
                                                                             null;
 
@@ -1063,7 +1063,7 @@ export default function StudentDashboard({
                                                                             isCorrectOpt
                                                                         ) {
                                                                             borderStyle =
-                                                                                "border-emerald-500 bg-emerald-50 text-emerald-900 ring-2 ring-emerald-500/10";
+                                                                                "border-emerald-500 dark:border-emerald-600 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200 ring-2 ring-emerald-500/10";
                                                                             letterCircleStyle =
                                                                                 "bg-emerald-500 text-white font-medium";
                                                                             badge =
@@ -1077,7 +1077,7 @@ export default function StudentDashboard({
                                                                             !isCorrectOpt
                                                                         ) {
                                                                             borderStyle =
-                                                                                "border-rose-400 bg-rose-50 text-rose-900 ring-2 ring-rose-500/10";
+                                                                                "border-rose-400 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/30 text-rose-900 dark:text-rose-200 ring-2 ring-rose-500/10";
                                                                             letterCircleStyle =
                                                                                 "bg-rose-500 text-white font-medium";
                                                                             badge =
@@ -1090,7 +1090,7 @@ export default function StudentDashboard({
                                                                             isChosen
                                                                         ) {
                                                                             borderStyle =
-                                                                                "border-emerald-500 bg-emerald-50 text-emerald-900 ring-2 ring-emerald-500/10";
+                                                                                "border-emerald-500 dark:border-emerald-600 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200 ring-2 ring-emerald-500/10";
                                                                             letterCircleStyle =
                                                                                 "bg-emerald-500 text-white font-medium";
                                                                             badge =
@@ -1360,7 +1360,7 @@ export default function StudentDashboard({
                                         </div>
 
                                         {/* Quiz Navigation Buttons Row */}
-                                        <div className="flex items-center justify-between pt-2.5 sm:pt-4 pb-2 sm:pb-0 border-t border-gray-100 shrink-0">
+                                        <div className="flex items-center justify-between pt-2.5 sm:pt-4 pb-2 sm:pb-0 border-t border-gray-100 dark:border-border-primary/60 shrink-0">
                                             <button
                                                 type="button"
                                                 id="btn-prev-question"
@@ -1370,7 +1370,7 @@ export default function StudentDashboard({
                                                     )
                                                 }
                                                 disabled={safeIdx === 0}
-                                                className="inline-flex items-center gap-1.5 px-4 py-2.5 sm:py-2 bg-slate-50 border border-gray-100 hover:bg-slate-100 disabled:opacity-40 text-slate-600 text-xs font-semibold rounded-lg transition-all cursor-pointer shadow-2xs active:scale-95"
+                                                className="inline-flex items-center gap-1.5 px-4 py-2.5 sm:py-2 bg-slate-50 dark:bg-slate-800 border border-gray-100 dark:border-border-primary hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 text-slate-600 dark:text-slate-300 text-xs font-semibold rounded-lg transition-all cursor-pointer shadow-2xs active:scale-95"
                                             >
                                                 <ChevronLeft className="w-4 h-4" />
                                                 <span>Quay lại</span>
@@ -1390,7 +1390,7 @@ export default function StudentDashboard({
                                                 disabled={
                                                     safeIdx === totalQ - 1
                                                 }
-                                                className="inline-flex items-center gap-1.5 px-4 py-2.5 sm:py-2 bg-slate-800 text-white hover:bg-slate-900 disabled:opacity-40 text-xs font-semibold rounded-lg transition-all cursor-pointer shadow-2xs active:scale-95"
+                                                className="inline-flex items-center gap-1.5 px-4 py-2.5 sm:py-2 bg-slate-800 dark:bg-brand-600 text-white hover:bg-slate-900 dark:hover:bg-brand-700 disabled:opacity-40 text-xs font-semibold rounded-lg transition-all cursor-pointer shadow-2xs active:scale-95"
                                             >
                                                 <span>Tiếp theo</span>
                                                 <ChevronRight className="w-4 h-4" />
@@ -1400,21 +1400,21 @@ export default function StudentDashboard({
                                 </div>
 
                                 {/* RIGHT COLUMN: Questions Tracker & Quick Select Panel */}
-                                <div className="hidden xl:flex xl:w-80 bg-white border border-gray-100 rounded-xl p-5 xl:p-8 shadow-sm space-y-6 xl:h-full xl:overflow-y-auto flex-col justify-between">
+                                <div className="hidden xl:flex xl:w-80 bg-white dark:bg-bg-card border border-gray-100 dark:border-border-primary rounded-xl p-5 xl:p-8 shadow-sm space-y-6 xl:h-full xl:overflow-y-auto flex-col justify-between">
                                     <div>
-                                        <h3 className="text-xs font-bold text-slate-900 uppercase tracking-tight">
+                                        <h3 className="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-tight">
                                             Bảng câu hỏi
                                         </h3>
-                                        <p className="text-[10px] text-gray-500 mt-1 flex items-center flex-wrap gap-1">
-                                            <span className="inline-block w-2.5 h-2.5 bg-emerald-200 border border-emerald-300 rounded-sm"></span>{" "}
+                                        <p className="text-[10px] text-gray-500 dark:text-slate-400 mt-1 flex items-center flex-wrap gap-1">
+                                            <span className="inline-block w-2.5 h-2.5 bg-emerald-200 border border-emerald-300 dark:bg-emerald-800 dark:border-emerald-600 rounded-sm"></span>{" "}
                                             <span className="mr-1">Đúng</span>
-                                            <span className="inline-block w-2.5 h-2.5 bg-amber-200 border border-amber-300 rounded-sm"></span>{" "}
+                                            <span className="inline-block w-2.5 h-2.5 bg-amber-200 border border-amber-300 dark:bg-amber-800 dark:border-amber-600 rounded-sm"></span>{" "}
                                             <span className="mr-1">
                                                 Đúng một phần
                                             </span>
-                                            <span className="inline-block w-2.5 h-2.5 bg-rose-200 border border-rose-300 rounded-sm"></span>{" "}
+                                            <span className="inline-block w-2.5 h-2.5 bg-rose-200 border border-rose-300 dark:bg-rose-800 dark:border-rose-600 rounded-sm"></span>{" "}
                                             <span className="mr-1">Sai</span>
-                                            <span className="inline-block w-2.5 h-2.5 bg-slate-100 border border-slate-200 rounded-sm"></span>{" "}
+                                            <span className="inline-block w-2.5 h-2.5 bg-slate-100 border border-slate-200 dark:bg-slate-800 dark:border-slate-700 rounded-sm"></span>{" "}
                                             <span>Chưa làm</span>
                                         </p>
                                     </div>
@@ -1467,25 +1467,25 @@ export default function StudentDashboard({
                                                                         safeIdx;
 
                                                                     let btnColorClass =
-                                                                        "bg-rose-100 text-rose-800 border-rose-300 hover:bg-rose-300";
+                                                                        "bg-rose-100 text-rose-800 border-rose-300 hover:bg-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-700/60";
                                                                     if (
                                                                         s ===
                                                                         "correct"
                                                                     ) {
                                                                         btnColorClass =
-                                                                            "bg-emerald-100 text-emerald-900 border-emerald-300 hover:bg-emerald-300";
+                                                                            "bg-emerald-100 text-emerald-900 border-emerald-300 hover:bg-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-700/60";
                                                                     } else if (
                                                                         s ===
                                                                         "partial"
                                                                     ) {
                                                                         btnColorClass =
-                                                                            "bg-amber-100 text-amber-900 border-amber-300 hover:bg-amber-300";
+                                                                            "bg-amber-100 text-amber-900 border-amber-300 hover:bg-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-700/60";
                                                                     } else if (
                                                                         s ===
                                                                         "unanswered"
                                                                     ) {
                                                                         btnColorClass =
-                                                                            "bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200";
+                                                                            "bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700";
                                                                     }
 
                                                                     return (
@@ -1501,7 +1501,7 @@ export default function StudentDashboard({
                                                                             }
                                                                             className={`w-9 h-9 rounded-lg text-xs font-bold transition-all relative flex items-center justify-center cursor-pointer border ${btnColorClass} ${
                                                                                 isCurrent
-                                                                                    ? "ring-2 ring-slate-400 ring-offset-1 border-slate-500 scale-105 shadow-xs z-10"
+                                                                                    ? "ring-2 ring-slate-400 dark:ring-slate-300 ring-offset-1 border-slate-500 scale-105 shadow-xs z-10"
                                                                                     : ""
                                                                             }`}
                                                                         >
@@ -1519,7 +1519,7 @@ export default function StudentDashboard({
                                     </div>
 
                                     {/* Font Size Adjuster Controls */}
-                                    <div className="flex items-center justify-between px-1 py-2 border-t border-gray-200 text-xs text-slate-600 font-medium">
+                                    <div className="flex items-center justify-between px-1 py-2 border-t border-gray-200 dark:border-border-primary/60 text-xs text-slate-600 dark:text-slate-300 font-medium">
                                         <span>Cỡ chữ đề thi:</span>
                                         <div className="flex items-center gap-2">
                                             <button
@@ -1529,12 +1529,12 @@ export default function StudentDashboard({
                                                         Math.max(11, prev - 1),
                                                     )
                                                 }
-                                                className="w-6 h-6 rounded-md bg-slate-50 border border-slate-200 flex items-center justify-center font-bold text-slate-700 hover:bg-slate-100 cursor-pointer active:scale-95 transition-all"
+                                                className="w-6 h-6 rounded-md bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-border-primary flex items-center justify-center font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer active:scale-95 transition-all"
                                                 title="Giảm cỡ chữ"
                                             >
                                                 -
                                             </button>
-                                            <span className="font-bold text-slate-800 w-8 text-center">
+                                            <span className="font-bold text-slate-800 dark:text-slate-100 w-8 text-center">
                                                 {fontSize}px
                                             </span>
                                             <button
@@ -1544,7 +1544,7 @@ export default function StudentDashboard({
                                                         Math.min(20, prev + 1),
                                                     )
                                                 }
-                                                className="w-6 h-6 rounded-md bg-slate-50 border border-slate-200 flex items-center justify-center font-bold text-slate-700 hover:bg-slate-100 cursor-pointer active:scale-95 transition-all"
+                                                className="w-6 h-6 rounded-md bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-border-primary flex items-center justify-center font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer active:scale-95 transition-all"
                                                 title="Tăng cỡ chữ"
                                             >
                                                 +
@@ -1553,7 +1553,7 @@ export default function StudentDashboard({
                                     </div>
 
                                     {/* Exit button styled exactly like submit quiz */}
-                                    <div className="pt-4 border-t border-gray-200">
+                                    <div className="pt-4 border-t border-gray-200 dark:border-border-primary/60">
                                         <button
                                             type="button"
                                             onClick={() => {
@@ -1563,7 +1563,7 @@ export default function StudentDashboard({
                                                     onNavigate("/");
                                                 }
                                             }}
-                                            className="w-full py-3 bg-gradient-to-r from-slate-700 to-slate-800 text-white font-bold rounded-lg text-xs flex items-center justify-center gap-1.5 shadow-sm hover:opacity-95 cursor-pointer"
+                                            className="w-full py-3 bg-gradient-to-r from-slate-700 to-slate-800 dark:from-slate-800 dark:to-slate-900 text-white font-bold rounded-lg text-xs flex items-center justify-center gap-1.5 shadow-sm hover:opacity-95 cursor-pointer"
                                         >
                                             <span>Thoát xem lại</span>
                                             <ChevronLeft className="w-4 h-4" />
@@ -1704,25 +1704,25 @@ export default function StudentDashboard({
                                                                                     safeIdx;
 
                                                                                 let btnColorClass =
-                                                                                    "bg-rose-100 text-rose-800 border-rose-300";
+                                                                                    "bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-700/60";
                                                                                 if (
                                                                                     s ===
                                                                                     "correct"
                                                                                 ) {
                                                                                     btnColorClass =
-                                                                                        "bg-emerald-100 text-emerald-900 border-emerald-300";
+                                                                                        "bg-emerald-100 text-emerald-900 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-700/60";
                                                                                 } else if (
                                                                                     s ===
                                                                                     "partial"
                                                                                 ) {
                                                                                     btnColorClass =
-                                                                                        "bg-amber-100 text-amber-900 border-amber-300";
+                                                                                        "bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-700/60";
                                                                                 } else if (
                                                                                     s ===
                                                                                     "unanswered"
                                                                                 ) {
                                                                                     btnColorClass =
-                                                                                        "bg-slate-100 text-slate-600 border-slate-200";
+                                                                                        "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700";
                                                                                 }
 
                                                                                 return (
@@ -2652,18 +2652,18 @@ export default function StudentDashboard({
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.99 }}
                                 animate={{ opacity: 1, scale: 1 }}
-                                className="bg-white border-0 sm:border border-gray-100 rounded-none sm:rounded-xl p-3 sm:p-8 shadow-none sm:shadow-sm space-y-3 sm:space-y-6 flex flex-col justify-between flex-1 min-h-0 h-full"
+                                className="bg-white dark:bg-bg-card border-0 sm:border border-gray-100 dark:border-border-primary rounded-none sm:rounded-xl p-3 sm:p-8 shadow-none sm:shadow-sm space-y-3 sm:space-y-6 flex flex-col justify-between flex-1 min-h-0 h-full"
                             >
                                 {/* Quiz Player Header */}
-                                <div className="flex items-center justify-between gap-2 sm:gap-3 border-b border-gray-100 pb-2.5 sm:pb-5 shrink-0">
+                                <div className="flex items-center justify-between gap-2 sm:gap-3 border-b border-gray-100 dark:border-border-primary/60 pb-2.5 sm:pb-5 shrink-0">
                                     <div className="min-w-0 flex-1">
                                         <div className="hidden sm:flex items-center gap-2 flex-wrap">
-                                            <span className="text-[8px] sm:text-[9px] font-bold tracking-wider uppercase bg-brand-50 text-brand-700 border border-brand-200 px-1.5 py-0.5 rounded-md shrink-0">
+                                            <span className="text-[8px] sm:text-[9px] font-bold tracking-wider uppercase bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-700/50 px-1.5 py-0.5 rounded-md shrink-0">
                                                 {activeQuiz.subject}
                                             </span>
                                         </div>
                                         <h2
-                                            className="text-xs sm:text-sm font-extrabold text-slate-900 mt-0 sm:mt-1 truncate"
+                                            className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100 mt-0 sm:mt-1 truncate"
                                             title={activeQuiz.title}
                                         >
                                             {activeQuiz.title}
@@ -2676,8 +2676,8 @@ export default function StudentDashboard({
                                         <div
                                             className={`flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg border ${
                                                 timeLeft < 60
-                                                    ? "bg-rose-50 border-rose-100 text-rose-600 animate-pulse"
-                                                    : "bg-brand-50 border-brand-200 text-brand-700"
+                                                    ? "bg-rose-50 dark:bg-rose-950/40 border-rose-100 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 animate-pulse"
+                                                    : "bg-brand-50 dark:bg-brand-900/30 border-brand-200 dark:border-brand-700/50 text-brand-700 dark:text-brand-300"
                                             } text-[10px] sm:text-xs font-black shrink-0`}
                                         >
                                             <span>
@@ -2730,7 +2730,7 @@ export default function StudentDashboard({
 
                                     return (
                                         <div className="hidden sm:block shrink-0">
-                                            <div className="flex justify-between text-[10px] sm:text-[11px] font-semibold text-gray-400 mb-1 sm:mb-1.5">
+                                            <div className="flex justify-between text-[10px] sm:text-[11px] font-semibold text-gray-400 dark:text-slate-400 mb-1 sm:mb-1.5">
                                                 <span>
                                                     Câu hỏi{" "}
                                                     {currentQuestionIdx + 1}{" "}
@@ -2744,7 +2744,7 @@ export default function StudentDashboard({
                                                     Tiến độ: {progressPercent}%
                                                 </span>
                                             </div>
-                                            <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                                            <div className="h-1.5 bg-gray-100 dark:bg-slate-800 rounded-full overflow-hidden">
                                                 <div
                                                     className="h-full bg-brand-300 rounded-full transition-all duration-300"
                                                     style={{
@@ -2762,11 +2762,11 @@ export default function StudentDashboard({
                                     style={{ fontSize: `${fontSize}px` }}
                                 >
                                     {/* Question Box Card */}
-                                    <div className="bg-bg-base dark:bg-bg-card border border-border-primary dark:border-slate-800  p-3 sm:p-6 space-y-3 sm:space-y-4">
+                                    <div className="bg-bg-base dark:bg-slate-900/60 border border-border-primary dark:border-border-primary rounded-lg sm:rounded-xl p-3 sm:p-6 space-y-3 sm:space-y-4">
                                         {activeQuiz.questions[
                                             currentQuestionIdx
                                         ].sectionTitle && (
-                                            <div className="text-[10px] font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded border border-brand-200 inline-block uppercase tracking-wider">
+                                            <div className="text-[10px] font-bold text-brand-700 dark:text-brand-300 bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 rounded border border-brand-200 dark:border-brand-700/50 inline-block uppercase tracking-wider">
                                                 {
                                                     activeQuiz.questions[
                                                         currentQuestionIdx
@@ -2775,7 +2775,7 @@ export default function StudentDashboard({
                                             </div>
                                         )}
                                         <h3
-                                            className="font-semibold text-slate-900 leading-relaxed overflow-x-auto [&_img]:mx-auto [&_img]:block [&_img]:my-3"
+                                            className="font-semibold text-slate-900 dark:text-slate-100 leading-relaxed overflow-x-auto [&_img]:mx-auto [&_img]:block [&_img]:my-3"
                                             style={{
                                                 fontSize: `${fontSize + 1}px`,
                                             }}
@@ -2837,10 +2837,10 @@ export default function StudentDashboard({
                                                                                 idx,
                                                                             )
                                                                         }
-                                                                        className={`w-full flex items-center justify-between p-3 sm:p-4 bg-white border rounded-lg text-left font-medium transition-all duration-150 cursor-pointer ${
+                                                                        className={`w-full flex items-center justify-between p-3 sm:p-4 bg-white dark:bg-bg-card border rounded-lg text-left font-medium transition-all duration-150 cursor-pointer ${
                                                                             isSelected
-                                                                                ? "border-brand-300 bg-brand-50/20 text-emerald-800 ring-1 ring-emerald-500/20"
-                                                                                : "border-gray-200 text-slate-700 hover:border-gray-300"
+                                                                                ? "border-brand-300 dark:border-brand-400 bg-brand-50/20 dark:bg-brand-900/30 text-emerald-800 dark:text-brand-300 ring-1 ring-emerald-500/20 dark:ring-brand-400/30"
+                                                                                : "border-gray-200 dark:border-border-primary text-slate-700 dark:text-slate-200 hover:border-gray-300 dark:hover:border-border-secondary hover:bg-slate-50/50 dark:hover:bg-slate-800/40"
                                                                         }`}
                                                                     >
                                                                         <div className="flex items-center gap-2.5 sm:gap-3 w-full">
@@ -2848,7 +2848,7 @@ export default function StudentDashboard({
                                                                                 className={`w-5.5 h-5.5 sm:w-6 sm:h-6 rounded-lg flex items-center justify-center font-bold text-[10px] shrink-0 ${
                                                                                     isSelected
                                                                                         ? "bg-brand-300 text-white font-bold"
-                                                                                        : "bg-slate-100 text-slate-500"
+                                                                                        : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
                                                                                 }`}
                                                                             >
                                                                                 {String.fromCharCode(
@@ -2997,7 +2997,7 @@ export default function StudentDashboard({
                                                     ] as string) || "";
                                                 return (
                                                     <div className="space-y-2">
-                                                        <label className="text-[11px] font-bold text-purple-800 uppercase tracking-wider block">
+                                                        <label className="text-[11px] font-bold text-purple-800 dark:text-purple-300 uppercase tracking-wider block">
                                                             Nhập đáp án ngắn của
                                                             bạn:
                                                         </label>
@@ -3012,7 +3012,7 @@ export default function StudentDashboard({
                                                                 )
                                                             }
                                                             placeholder="Ví dụ: 150, 24, 2,05, -3..."
-                                                            className="w-full px-3.5 py-1.5 sm:px-4 sm:py-2.5 bg-slate-50 border border-purple-200 hover:border-purple-300 focus:border-purple-500 focus:bg-white font-bold text-slate-900  focus:outline-none transition-all placeholder:text-slate-400"
+                                                            className="w-full px-3.5 py-1.5 sm:px-4 sm:py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-purple-200 dark:border-purple-800/50 hover:border-purple-300 dark:hover:border-purple-700 focus:border-purple-500 focus:bg-white dark:focus:bg-slate-800 font-bold text-slate-900 dark:text-slate-100 focus:outline-none transition-all placeholder:text-slate-400"
                                                             style={{
                                                                 fontSize: `${fontSize}px`,
                                                             }}
@@ -3026,7 +3026,7 @@ export default function StudentDashboard({
                                 </div>
 
                                 {/* Quiz Navigation Buttons Row */}
-                                <div className="flex items-center justify-between pt-2.5 sm:pt-4 border-t border-gray-100 shrink-0">
+                                <div className="flex items-center justify-between pt-2.5 sm:pt-4 border-t border-gray-100 dark:border-border-primary/60 shrink-0">
                                     <button
                                         type="button"
                                         id="btn-prev-question"
@@ -3036,7 +3036,7 @@ export default function StudentDashboard({
                                             )
                                         }
                                         disabled={currentQuestionIdx === 0}
-                                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-50 border border-gray-100 hover:bg-slate-100 disabled:opacity-40 text-slate-600 text-xs font-semibold rounded-lg transition-all cursor-pointer"
+                                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-50 dark:bg-slate-800 border border-gray-100 dark:border-border-primary hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 text-slate-600 dark:text-slate-300 text-xs font-semibold rounded-lg transition-all cursor-pointer"
                                     >
                                         <ChevronLeft className="w-4 h-4" />
                                         <span>Quay lại</span>
@@ -3063,7 +3063,7 @@ export default function StudentDashboard({
                         </div>
 
                         {/* RIGHT COLUMN: Questions Tracker & Quick Select Panel */}
-                        <div className="hidden xl:flex xl:w-80 bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 rounded-xl p-5 xl:p-8 shadow-sm space-y-6 xl:h-full xl:overflow-y-auto flex-col justify-between">
+                        <div className="hidden xl:flex xl:w-80 bg-white dark:bg-bg-card border border-gray-100 dark:border-border-primary rounded-xl p-5 xl:p-8 shadow-sm space-y-6 xl:h-full xl:overflow-y-auto flex-col justify-between">
                             <div>
                                 <h3 className="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-tight">
                                     Bảng câu hỏi
@@ -3110,7 +3110,7 @@ export default function StudentDashboard({
                                                 key={secTitle}
                                                 className="space-y-2"
                                             >
-                                                <h4 className="text-[10px] font-bold text-brand-600 bg-brand-100 px-2 py-1 rounded border border-brand-100/40">
+                                                <h4 className="text-[10px] font-bold text-brand-600 dark:text-brand-300 bg-brand-100 dark:bg-brand-900/40 px-2 py-1 rounded border border-brand-100/40 dark:border-brand-700/50">
                                                     {secTitle}
                                                 </h4>
                                                 <div className="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 p-1">
@@ -3158,8 +3158,8 @@ export default function StudentDashboard({
                                                                         isCurrent
                                                                             ? "bg-brand-600 text-white border-brand-600 shadow-sm"
                                                                             : isAnswered
-                                                                              ? "bg-emerald-100/50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-900/30"
-                                                                              : "bg-amber-100/50 text-amber-700 border-amber-200 dark:bg-amber-950/30 dark:text-amber-300 dark:border-amber-900/30"
+                                                                              ? "bg-emerald-100/50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-700/60"
+                                                                              : "bg-amber-100/50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-700/60"
                                                                     }`}
                                                                 >
                                                                     {qIndex + 1}
@@ -3175,7 +3175,7 @@ export default function StudentDashboard({
                             </div>
 
                             {/* Font Size Adjuster Controls */}
-                            <div className="flex items-center justify-between px-1 py-2 border-t border-gray-100 text-xs text-slate-600 font-medium">
+                            <div className="flex items-center justify-between px-1 py-2 border-t border-gray-100 dark:border-border-primary/60 text-xs text-slate-600 dark:text-slate-300 font-medium">
                                 <span>Cỡ chữ đề thi:</span>
                                 <div className="flex items-center gap-2">
                                     <button
@@ -3185,12 +3185,12 @@ export default function StudentDashboard({
                                                 Math.max(11, prev - 1),
                                             )
                                         }
-                                        className="w-6 h-6 rounded-md bg-slate-50 border border-slate-200 flex items-center justify-center font-bold text-slate-700 hover:bg-slate-100 cursor-pointer active:scale-95 transition-all"
+                                        className="w-6 h-6 rounded-md bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-border-primary flex items-center justify-center font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer active:scale-95 transition-all"
                                         title="Giảm cỡ chữ"
                                     >
                                         -
                                     </button>
-                                    <span className="font-bold text-slate-800 w-8 text-center">
+                                    <span className="font-bold text-slate-800 dark:text-slate-100 w-8 text-center">
                                         {fontSize}px
                                     </span>
                                     <button
@@ -3200,7 +3200,7 @@ export default function StudentDashboard({
                                                 Math.min(20, prev + 1),
                                             )
                                         }
-                                        className="w-6 h-6 rounded-md bg-slate-50 border border-slate-200 flex items-center justify-center font-bold text-slate-700 hover:bg-slate-100 cursor-pointer active:scale-95 transition-all"
+                                        className="w-6 h-6 rounded-md bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-border-primary flex items-center justify-center font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer active:scale-95 transition-all"
                                         title="Tăng cỡ chữ"
                                     >
                                         +
@@ -3209,7 +3209,7 @@ export default function StudentDashboard({
                             </div>
 
                             {/* Submit Button inside the Panel */}
-                            <div className="pt-4 border-t border-gray-200">
+                            <div className="pt-4 border-t border-gray-200 dark:border-border-primary/60">
                                 <button
                                     type="button"
                                     onClick={() => handleQuizSubmit()}
@@ -3384,8 +3384,8 @@ export default function StudentDashboard({
                                                                                 isCurrent
                                                                                     ? "bg-brand-600 text-white border-brand-600 shadow-sm"
                                                                                     : isAnswered
-                                                                                      ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-900/30"
-                                                                                      : "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/30 dark:text-amber-300 dark:border-amber-900/30"
+                                                                                      ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-700/60"
+                                                                                      : "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-700/60"
                                                                             }`}
                                                                         >
                                                                             {qIndex +
@@ -3541,17 +3541,90 @@ export default function StudentDashboard({
                                 exit={{ opacity: 0, y: -10 }}
                                 className="space-y-8"
                             >
-                                {/* Header section (Welcome back, Alex style) */}
-                                <div className="hidden sm:flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 pb-6 border-b border-slate-200">
-                                    <div>
-                                        <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">
-                                            Chào mừng quay trở lại, {user.name}{" "}
-                                            👋
-                                        </h1>
-                                        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">
+                                {/* Header section (Welcome back, Alex style + Subtle Note Accents) */}
+                                <div className="hidden sm:flex relative flex-col lg:flex-row lg:items-center lg:justify-between gap-6 pb-6 border-b border-dashed border-slate-300/80 dark:border-slate-700/80">
+                                    <div className="relative">
+                                        <div className="inline-flex items-center gap-2">
+                                            <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100 tracking-tight flex items-center gap-2">
+                                                <span>
+                                                    Chào mừng quay trở lại,{" "}
+                                                    <span className="relative inline-block">
+                                                        {user.name}
+                                                        <svg
+                                                            viewBox="0 0 120 10"
+                                                            preserveAspectRatio="none"
+                                                            className="absolute left-0 -bottom-1.5 w-full h-2 pointer-events-none"
+                                                            fill="none"
+                                                            aria-hidden="true"
+                                                        >
+                                                            <path
+                                                                d="M2 6 C36 2, 84 3, 118 6"
+                                                                stroke="var(--note-coral)"
+                                                                strokeWidth="2.2"
+                                                                strokeLinecap="round"
+                                                            />
+                                                        </svg>
+                                                    </span>{" "}
+                                                    👋
+                                                </span>
+                                            </h1>
+                                            {/* Tiny 4-point hand-drawn sparkle */}
+                                            <svg
+                                                viewBox="0 0 28 28"
+                                                className="w-5 h-5 shrink-0 pointer-events-none opacity-85"
+                                                fill="none"
+                                                aria-hidden="true"
+                                            >
+                                                <path
+                                                    d="M14 3 Q15 12 25 14 Q15 16 14 25 Q13 16 3 14 Q13 12 14 3 Z"
+                                                    stroke="var(--note-lime)"
+                                                    strokeWidth="1.6"
+                                                    strokeLinejoin="round"
+                                                />
+                                            </svg>
+                                        </div>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-2">
                                             Đối thủ của bạn đang cày đề, còn bạn
                                             đang làm gì?
                                         </p>
+                                    </div>
+
+                                    {/* Subtle hand-drawn loopy arrow + spiral doodle on right margin */}
+                                    <div
+                                        aria-hidden="true"
+                                        className="hidden lg:flex items-center gap-3 pr-2 pointer-events-none opacity-80"
+                                    >
+                                        <svg
+                                            viewBox="0 0 72 32"
+                                            className="w-16 h-7"
+                                            fill="none"
+                                        >
+                                            <path
+                                                d="M4 22 C16 4, 38 2, 42 14 C44 21, 35 23, 35 16 C35 8, 52 8, 66 20"
+                                                stroke="var(--note-coral)"
+                                                strokeWidth="1.6"
+                                                strokeLinecap="round"
+                                            />
+                                            <path
+                                                d="M59 21 L67 21 L65 13"
+                                                stroke="var(--note-coral)"
+                                                strokeWidth="1.6"
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                            />
+                                        </svg>
+                                        <svg
+                                            viewBox="0 0 30 30"
+                                            className="w-6 h-6"
+                                            fill="none"
+                                        >
+                                            <path
+                                                d="M15 15 C15 12, 19 12, 19 15 C19 19, 12 20, 11 15 C10 9, 21 7, 23 15 C24 21, 16 25, 10 22"
+                                                stroke="var(--note-lime)"
+                                                strokeWidth="1.5"
+                                                strokeLinecap="round"
+                                            />
+                                        </svg>
                                     </div>
                                 </div>
 
@@ -3563,27 +3636,50 @@ export default function StudentDashboard({
                                         <div className="lg:col-span-2 space-y-8 sm:space-y-10">
                                             {/* Section 1: TIẾP TỤC LUYỆN TẬP */}
                                             <div className="space-y-4 text-left">
-                                                <div className="flex items-center justify-between border-b border-slate-200/60 pb-2">
-                                                    <h3 className="text-xs font-black text-slate-400 uppercase tracking-wider">
-                                                        TIẾP TỤC LUYỆN TẬP
+                                                <div className="flex items-center justify-between border-b border-dashed border-slate-300/70 dark:border-slate-700/70 pb-2">
+                                                    <h3 className="text-xs font-black text-slate-400 uppercase tracking-wider flex items-center gap-2">
+                                                        <span>
+                                                            TIẾP TỤC LUYỆN TẬP
+                                                        </span>
+                                                        <svg
+                                                            viewBox="0 0 20 20"
+                                                            className="w-3.5 h-3.5 pointer-events-none opacity-80"
+                                                            fill="none"
+                                                            aria-hidden="true"
+                                                        >
+                                                            <path
+                                                                d="M10 2 Q11 9 18 10 Q11 11 10 18 Q9 11 2 10 Q9 9 10 2 Z"
+                                                                stroke="var(--note-coral)"
+                                                                strokeWidth="1.6"
+                                                                strokeLinejoin="round"
+                                                            />
+                                                        </svg>
                                                     </h3>
-                                                    {/*<span className="text-[10px] font-bold text-slate-400">
-                                                        Tiến trình hôm nay
-                                                    </span>*/}
                                                 </div>
 
-                                                {/* Wide aspect ratio image spanning fully across the layout */}
-                                                <div className="relative rounded-xl overflow-hidden aspect-[21/9] bg-slate-100 border border-slate-200/50">
-                                                    <img
-                                                        src="/images/landing.png"
-                                                        alt="Learning banner"
-                                                        className="w-full h-full object-cover"
+                                                {/* Wide aspect ratio image with subtle taped-note strip */}
+                                                <div className="relative pt-1">
+                                                    <div
+                                                        aria-hidden="true"
+                                                        className="absolute -top-1.5 left-1/2 -translate-x-1/2 z-10 w-20 h-4 rounded-[2px] -rotate-1 pointer-events-none"
+                                                        style={{
+                                                            backgroundColor:
+                                                                "var(--note-tape-sage)",
+                                                        }}
                                                     />
-                                                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                                                    <span className="absolute bottom-3 left-4 text-[9px] font-black text-white bg-slate-900/65 px-2.5 py-0.5 rounded uppercase tracking-wider backdrop-blur-xs">
-                                                        Lớp {user.grade || "10"}{" "}
-                                                        • Toán học
-                                                    </span>
+                                                    <div className="relative rounded-xl overflow-hidden aspect-[21/9] bg-slate-100 border border-slate-200/60">
+                                                        <img
+                                                            src="/images/landing.png"
+                                                            alt="Learning banner"
+                                                            className="w-full h-full object-cover"
+                                                        />
+                                                        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                                                        <span className="absolute bottom-3 left-4 text-[9px] font-black text-white bg-slate-900/65 px-2.5 py-0.5 rounded uppercase tracking-wider backdrop-blur-xs">
+                                                            Lớp{" "}
+                                                            {user.grade || "10"}{" "}
+                                                            • Toán học
+                                                        </span>
+                                                    </div>
                                                 </div>
 
                                                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6 pt-2">
@@ -3601,20 +3697,43 @@ export default function StudentDashboard({
                                                         </p>
                                                     </div>
 
-                                                    <button
-                                                        type="button"
-                                                        onClick={
-                                                            handleResumeOngoing
-                                                        }
-                                                        className="w-full sm:w-auto px-6 py-2.5 bg-brand-500 hover:bg-brand-600 dark:bg-brand-600 dark:hover:bg-brand-500 text-white text-xs font-black rounded-lg transition-all shadow-sm shrink-0 flex items-center justify-center gap-1.5 cursor-pointer"
-                                                    >
-                                                        <span>
-                                                            {ongoingAttempt
-                                                                ? "Làm tiếp"
-                                                                : "Bắt đầu ngay"}
-                                                        </span>
-                                                        <ArrowRight className="w-3.5 h-3.5" />
-                                                    </button>
+                                                    <div className="w-full sm:w-auto flex items-center gap-2.5 shrink-0">
+                                                        {/* Subtle hand-drawn curved arrow pointing to CTA */}
+                                                        <svg
+                                                            viewBox="0 0 42 22"
+                                                            className="hidden md:block w-9 h-5 pointer-events-none opacity-80 shrink-0"
+                                                            fill="none"
+                                                            aria-hidden="true"
+                                                        >
+                                                            <path
+                                                                d="M3 16 C14 6, 26 6, 37 12"
+                                                                stroke="var(--note-coral)"
+                                                                strokeWidth="1.6"
+                                                                strokeLinecap="round"
+                                                            />
+                                                            <path
+                                                                d="M31 8 L38 12 L32 17"
+                                                                stroke="var(--note-coral)"
+                                                                strokeWidth="1.6"
+                                                                strokeLinecap="round"
+                                                                strokeLinejoin="round"
+                                                            />
+                                                        </svg>
+                                                        <button
+                                                            type="button"
+                                                            onClick={
+                                                                handleResumeOngoing
+                                                            }
+                                                            className="w-full sm:w-auto px-6 py-2.5 bg-brand-500 hover:bg-brand-600 dark:bg-brand-600 dark:hover:bg-brand-500 text-white text-xs font-black rounded-lg transition-all shadow-sm shrink-0 flex items-center justify-center gap-1.5 cursor-pointer"
+                                                        >
+                                                            <span>
+                                                                {ongoingAttempt
+                                                                    ? "Làm tiếp"
+                                                                    : "Bắt đầu ngay"}
+                                                            </span>
+                                                            <ArrowRight className="w-3.5 h-3.5" />
+                                                        </button>
+                                                    </div>
                                                 </div>
 
                                                 {/* Flat progress bar */}
@@ -3643,12 +3762,12 @@ export default function StudentDashboard({
                                                 </div>
                                             </div>
 
-                                            {/* Section Divider */}
-                                            <div className="border-b border-slate-200/60" />
+                                            {/* Section Divider (Subtle Notebook Dashed Line) */}
+                                            <div className="border-b border-dashed border-slate-300/70 dark:border-slate-700/70" />
 
                                             {/* Section 2: Đề thi được giao */}
                                             <div className="space-y-6">
-                                                <div className="flex items-center justify-between border-b border-slate-200/60 pb-2 text-left">
+                                                <div className="flex items-center justify-between border-b border-dashed border-slate-300/70 dark:border-slate-700/70 pb-2 text-left">
                                                     <h3 className="text-xs font-black text-slate-400 uppercase tracking-wider">
                                                         Đề thi mới
                                                     </h3>
@@ -4053,10 +4172,10 @@ export default function StudentDashboard({
                                         </div>
 
                                         {/* Right Column: Sidebar (1/3 width) - Borderless Stats & Charts */}
-                                        <div className="space-y-10 lg:pl-4 lg:border-l lg:border-slate-200/50">
+                                        <div className="space-y-10 lg:pl-4 lg:border-l lg:border-dashed lg:border-slate-300/70 dark:lg:border-slate-700/70">
                                             {/* Section 3: Lịch sử điểm số */}
                                             <div className="space-y-2 text-left">
-                                                <h3 className="text-xs font-black text-slate-400 uppercase tracking-wider border-b border-slate-200/60 pb-2">
+                                                <h3 className="text-xs font-black text-slate-400 uppercase tracking-wider border-b border-dashed border-slate-300/70 dark:border-slate-700/70 pb-2">
                                                     Lịch sử điểm số
                                                 </h3>
 
