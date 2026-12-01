@@ -24,6 +24,18 @@ const (
 	DefaultBackupDir = "./backups"
 )
 
+var (
+	CurrentBackupInterval = 3 * time.Hour
+)
+
+func formatBackupInterval(d time.Duration) string {
+	hours := int(d.Hours())
+	if hours > 0 && d == time.Duration(hours)*time.Hour {
+		return fmt.Sprintf("%d giờ / lần", hours)
+	}
+	return fmt.Sprintf("%v / lần", d)
+}
+
 // BackupMetadata stores descriptive snapshot metrics
 type BackupMetadata struct {
 	SnapshotID       string    `json:"snapshot_id"`
@@ -542,6 +554,7 @@ func SaveBackupSnapshot(db *gorm.DB, backupDir string, backupType string) (*Back
 
 // StartAutoBackupWorker runs a background worker checking every 1 minute if a backup is due
 func StartAutoBackupWorker(db *gorm.DB, backupDir string, interval time.Duration) {
+	CurrentBackupInterval = interval
 	go func() {
 		log.Printf("Khởi chạy tiến trình Auto-Backup định kỳ mỗi %v (Lưu tối đa %d bản tại %s)", interval, MaxBackupFiles, backupDir)
 
@@ -685,7 +698,7 @@ func HandleGetBackupList(backupDir string) gin.HandlerFunc {
 			"maxLimit":           MaxBackupFiles,
 			"totalSizeBytes":     totalSize,
 			"totalSizeFormatted": formatBytes(totalSize),
-			"autoInterval":       "1 giờ / lần",
+			"autoInterval":       formatBackupInterval(CurrentBackupInterval),
 		})
 	}
 }

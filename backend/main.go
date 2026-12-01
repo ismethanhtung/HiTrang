@@ -12,7 +12,7 @@ import (
 	"gorm.io/gorm"
 )
 
-const AppVersion = "1.0.132"
+const AppVersion = "1.0.133"
 
 func main() {
 	serverStartTime := time.Now()
@@ -141,7 +141,13 @@ func main() {
 
 	// 5. Start background worker for expired attempts & auto-backups
 	StartExpiredAttemptsWorker(db, 10*time.Second)
-	StartAutoBackupWorker(db, backupDir, 1*time.Hour)
+	backupInterval := 3 * time.Hour
+	if envInterval := os.Getenv("BACKUP_INTERVAL"); envInterval != "" {
+		if d, err := time.ParseDuration(envInterval); err == nil && d > 0 {
+			backupInterval = d
+		}
+	}
+	StartAutoBackupWorker(db, backupDir, backupInterval)
 
 	// 6. Initialize Router
 	gin.SetMode(gin.ReleaseMode)

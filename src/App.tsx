@@ -16,6 +16,7 @@ const AdminPanel = React.lazy(() => import("./components/AdminPanel"));
 const GoogleCallback = React.lazy(() => import("./components/GoogleCallback"));
 const ResetPasswordView = React.lazy(() => import("./components/ResetPasswordView"));
 const PdfViewerPage = React.lazy(() => import("./components/PdfViewerPage"));
+const OilMotionTestPage = React.lazy(() => import("./components/OilMotionTestPage"));
 import {
     getCurrentUser,
     signOutUser,
@@ -129,6 +130,8 @@ export default function App() {
 
         const resultMatch = cleanPath.match(/^\/result\/([a-zA-Z0-9_-]+)$/);
         if (resultMatch) return { route: "result", subId: resultMatch[1] };
+
+        if (cleanPath === "/oil-test") return { route: "oil-test" };
 
         return { route: "home" };
     };
@@ -789,6 +792,7 @@ export default function App() {
         >
             {/* TOPBAR NAVIGATION HEADER */}
             {!isTakingQuiz &&
+                routeInfo.route !== "oil-test" &&
                 (user ? true : routeInfo.route === "schedule" || routeInfo.route === "pdf") && (
                 <Topbar
                     user={user}
@@ -1049,6 +1053,10 @@ export default function App() {
                     ) : routeInfo.route === "pdf" ? (
                         <React.Suspense fallback={<div className="min-h-screen" />}>
                             <PdfViewerPage onNavigate={navigateTo} />
+                        </React.Suspense>
+                    ) : routeInfo.route === "oil-test" ? (
+                        <React.Suspense fallback={<div className="min-h-screen" />}>
+                            <OilMotionTestPage onNavigate={navigateTo} />
                         </React.Suspense>
                     ) : routeInfo.route === "reset-password" ? (
                         <React.Suspense fallback={<div className="min-h-screen" />}>

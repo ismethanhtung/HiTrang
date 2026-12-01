@@ -274,7 +274,7 @@ export default function AdminBackupTab() {
                         Quản Lý Sao Lưu & Phục Hồi
                     </h2>
                     <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5 font-medium">
-                        Tự động sao lưu định kỳ 1 giờ, lưu trữ tối đa 50 bản snapshot database và tệp tin tải lên.
+                        Tự động sao lưu định kỳ {meta?.autoInterval ? meta.autoInterval.replace(" / lần", "") : "3 giờ"}, lưu trữ tối đa 50 bản snapshot database và tệp tin tải lên.
                     </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -375,7 +375,7 @@ export default function AdminBackupTab() {
 
                         <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/50 dark:border-emerald-800/40 rounded-lg px-2.5 py-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                            Tự động: 1h/lần
+                            Tự động: {meta?.autoInterval ? meta.autoInterval.replace(" giờ / lần", "h/lần") : "3h/lần"}
                         </span>
 
                         {meta?.totalSizeFormatted && (
