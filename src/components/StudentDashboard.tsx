@@ -45,6 +45,19 @@ import {
     getOverallLeaderboard,
 } from "../lib/supabaseService";
 
+// Keep KaTeX nodes and inline images mounted across countdown ticks.
+const QuestionContent = React.memo(function QuestionContent({
+    html,
+    className,
+    as: Tag = "span",
+}: {
+    html: string;
+    className?: string;
+    as?: "span" | "div";
+}) {
+    return <Tag className={className} dangerouslySetInnerHTML={{ __html: renderMathHtml(html) }} />;
+});
+
 const safeParseDate = (dateVal: any): Date => {
     if (!dateVal) return new Date(NaN);
     if (dateVal instanceof Date) return dateVal;
@@ -2676,7 +2689,7 @@ export default function StudentDashboard({
                                         <div
                                             className={`flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg border ${
                                                 timeLeft < 60
-                                                    ? "bg-rose-50 dark:bg-rose-950/40 border-rose-100 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 animate-pulse"
+                                                    ? "bg-rose-50 dark:bg-rose-950/40 border-rose-100 dark:border-rose-900/50 text-rose-600 dark:text-rose-400"
                                                     : "bg-brand-50 dark:bg-brand-900/30 border-brand-200 dark:border-brand-700/50 text-brand-700 dark:text-brand-300"
                                             } text-[10px] sm:text-xs font-black shrink-0`}
                                         >
@@ -2684,7 +2697,7 @@ export default function StudentDashboard({
                                                 <span className="hidden sm:inline">
                                                     Thời gian:{" "}
                                                 </span>
-                                                {formatTime(timeLeft)}
+                                                <span className="inline-block min-w-[5ch] text-center font-mono tabular-nums">{formatTime(timeLeft)}</span>
                                             </span>
                                         </div>
 
@@ -2793,13 +2806,7 @@ export default function StudentDashboard({
                                                           )
                                                         : currentQuestion.text;
                                                 return (
-                                                    <span
-                                                        dangerouslySetInnerHTML={{
-                                                            __html: renderMathHtml(
-                                                                cleanedText,
-                                                            ),
-                                                        }}
-                                                    />
+                                                    <QuestionContent html={cleanedText} />
                                                 );
                                             })()}
                                         </h3>
@@ -2856,14 +2863,7 @@ export default function StudentDashboard({
                                                                                         idx,
                                                                                 )}
                                                                             </span>
-                                                                            <span
-                                                                                className="flex-1 [&_p]:inline [&_p]:m-0 [&_p]:p-0 [&_.katex-display]:m-0 [&_.katex-display]:inline-block"
-                                                                                dangerouslySetInnerHTML={{
-                                                                                    __html: renderMathHtml(
-                                                                                        option,
-                                                                                    ),
-                                                                                }}
-                                                                            />
+                                                                            <QuestionContent className="flex-1 [&_p]:inline [&_p]:m-0 [&_p]:p-0 [&_.katex-display]:m-0 [&_.katex-display]:inline-block" html={option} />
                                                                         </div>
                                                                     </button>
                                                                 );
@@ -2921,14 +2921,7 @@ export default function StudentDashboard({
 
                                                                                 )
                                                                             </span>
-                                                                            <div
-                                                                                className="flex-1 min-w-0 [&_p]:inline [&_p]:m-0 [&_p]:p-0 [&_.katex-display]:my-1 [&_.katex-display]:overflow-x-auto"
-                                                                                dangerouslySetInnerHTML={{
-                                                                                    __html: renderMathHtml(
-                                                                                        cleanedOption,
-                                                                                    ),
-                                                                                }}
-                                                                            />
+                                                                            <QuestionContent as="div" className="flex-1 min-w-0 [&_p]:inline [&_p]:m-0 [&_p]:p-0 [&_.katex-display]:my-1 [&_.katex-display]:overflow-x-auto" html={cleanedOption} />
                                                                         </div>
                                                                         <div className="shrink-0 flex items-center justify-end sm:justify-center gap-1.5 self-end sm:self-auto">
                                                                             <button
