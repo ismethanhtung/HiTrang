@@ -487,6 +487,7 @@ export async function updateAvatarUrl(avatarUrl: string): Promise<string> {
 }
 
 export interface BugReport {
+  hasImage?: boolean;
   id: string;
   userId: string | null;
   reporterName: string;
@@ -499,11 +500,24 @@ export interface BugReport {
   email?: string | null;
 }
 
-export async function submitBugReport(reporterName: string, description: string): Promise<void> {
-  await apiRequest('/bugs', {
-    method: 'POST',
-    body: JSON.stringify({ reporterName, description })
+export async function submitBugReport(reporterName: string, description: string, image?: File | null): Promise<void> {
+  if (!image) {
+    await apiRequest('/bugs', { method: 'POST', body: JSON.stringify({ reporterName, description }) });
+    return;
+  }
+  const body = new FormData();
+  body.append('reporterName', reporterName);
+  body.append('description', description);
+  body.append('image', image);
+  await apiRequest('/bugs', { method: 'POST', body });
+}
+
+export async function getBugImage(id: string): Promise<Blob> {
+  const response = await fetch(`${API_BASE_URL}/admin/bugs/${encodeURIComponent(id)}/image`, {
+    headers: getAuthHeader(),
   });
+  if (!response.ok) throw new ApiError('Không thể tải ảnh', response.status);
+  return response.blob();
 }
 
 export async function getBugReports(): Promise<BugReport[]> {

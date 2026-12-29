@@ -281,6 +281,7 @@ func main() {
 			// Bug Reports
 			protected.POST("/bugs", HandleCreateBugReport(db))
 			protected.GET("/admin/bugs", HandleGetBugReports(db))
+			protected.GET("/admin/bugs/:id/image", HandleBugImage(db))
 			protected.DELETE("/admin/bugs/:id", HandleDeleteBugReport(db))
 
 			// Schedule & Settings
