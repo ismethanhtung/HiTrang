@@ -13,6 +13,7 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -26,7 +27,15 @@ const (
 
 var (
 	CurrentBackupInterval = 3 * time.Hour
+	backupInspectCacheMu  sync.RWMutex
+	backupInspectCache    = make(map[string]cachedBackupInspect)
 )
+
+type cachedBackupInspect struct {
+	sizeBytes int64
+	modTime   int64
+	info      BackupSnapshotInfo
+}
 
 func formatBackupInterval(d time.Duration) string {
 	hours := int(d.Hours())
@@ -351,7 +360,7 @@ func PerformRestore(db *gorm.DB, zipReader *zip.Reader) error {
 		}
 		// 7. Bug Reports
 		if len(backup.BugReports) > 0 {
-			if err := tx.Create(&backup.BugReports).Error; err != nil {
+			if err := tx.CreateInBatches(&backup.BugReports, 1).Error; err != nil {
 				return fmt.Errorf("khôi phục bug_reports thất bại: %w", err)
 			}
 		}
@@ -400,12 +409,21 @@ func PerformRestore(db *gorm.DB, zipReader *zip.Reader) error {
 	return nil
 }
 
-// InspectBackupFile inspects a single zip file on disk and returns its snapshot metadata
+// InspectBackupFile inspects a single zip file on disk and returns its snapshot metadata (cached by size & mtime)
 func InspectBackupFile(filePath string) (*BackupSnapshotInfo, error) {
 	fileInfo, err := os.Stat(filePath)
 	if err != nil {
 		return nil, err
 	}
+
+	modNano := fileInfo.ModTime().UnixNano()
+	backupInspectCacheMu.RLock()
+	if cached, ok := backupInspectCache[filePath]; ok && cached.sizeBytes == fileInfo.Size() && cached.modTime == modNano {
+		infoCopy := cached.info
+		backupInspectCacheMu.RUnlock()
+		return &infoCopy, nil
+	}
+	backupInspectCacheMu.RUnlock()
 
 	zipFile, err := os.Open(filePath)
 	if err != nil {
@@ -463,6 +481,14 @@ func InspectBackupFile(filePath string) (*BackupSnapshotInfo, error) {
 		}
 	}
 
+	backupInspectCacheMu.Lock()
+	backupInspectCache[filePath] = cachedBackupInspect{
+		sizeBytes: fileInfo.Size(),
+		modTime:   modNano,
+		info:      *info,
+	}
+	backupInspectCacheMu.Unlock()
+
 	return info, nil
 }
 
@@ -508,6 +534,9 @@ func PruneOldBackups(backupDir string, maxCount int) {
 	for i := maxCount; i < len(backupFiles); i++ {
 		log.Printf("Xoá bản sao lưu cũ để duy trì tối đa %d bản: %s", maxCount, backupFiles[i].name)
 		_ = os.Remove(backupFiles[i].path)
+		backupInspectCacheMu.Lock()
+		delete(backupInspectCache, backupFiles[i].path)
+		backupInspectCacheMu.Unlock()
 	}
 }
 
@@ -581,13 +610,7 @@ func StartAutoBackupWorker(db *gorm.DB, backupDir string, interval time.Duration
 				if e.IsDir() || !strings.HasSuffix(e.Name(), ".zip") {
 					continue
 				}
-				filePath := filepath.Join(backupDir, e.Name())
-				// Check metadata or file modification time
-				if info, err := InspectBackupFile(filePath); err == nil && info != nil {
-					if info.CreatedAt.After(newestBackupTime) {
-						newestBackupTime = info.CreatedAt
-					}
-				} else if fi, err := e.Info(); err == nil {
+				if fi, err := e.Info(); err == nil {
 					if fi.ModTime().After(newestBackupTime) {
 						newestBackupTime = fi.ModTime()
 					}

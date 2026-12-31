@@ -12,7 +12,7 @@ import (
 	"gorm.io/gorm"
 )
 
-const AppVersion = "1.0.133"
+const AppVersion = "1.0.135"
 
 func main() {
 	serverStartTime := time.Now()
@@ -287,6 +287,7 @@ func main() {
 			// Bug Reports
 			protected.POST("/bugs", HandleCreateBugReport(db))
 			protected.GET("/admin/bugs", HandleGetBugReports(db))
+			protected.GET("/admin/bugs/:id/image", HandleBugImage(db))
 			protected.DELETE("/admin/bugs/:id", HandleDeleteBugReport(db))
 
 			// Schedule & Settings

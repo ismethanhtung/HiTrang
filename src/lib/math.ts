@@ -58,6 +58,23 @@ const unicodeToLatexMap: Record<string, string> = {
     "∞": "\\infty"
 };
 
+// Word sometimes joins the function and its argument, e.g. 2sinx.
+// Leave named TeX commands, text labels and longer identifiers intact.
+export function normalizeMathFunctions(tex: string): string {
+    return tex.replace(
+        /\\(?:text\w*|operatorname|mathrm|mathbf|mathit|mbox)\s*\{[^{}]*\}|\\[a-zA-Z]+|(?<![a-zA-Z\\])(sin|cos|tan|log|ln|lim|max|min)(?=[a-zA-Z](?![a-zA-Z])|[^a-zA-Z]|$)/g,
+        (match, name) => name ? `\\${name} ` : match,
+    );
+}
+
+function renderFormula(tex: string, displayMode: boolean): string {
+    const formula = katex.renderToString(normalizeMathFunctions(tex), {
+        displayMode,
+        throwOnError: false,
+    });
+    return `<span translate="no" class="notranslate">${formula}</span>`;
+}
+
 const translateUnicodeToLatex = (tex: string): string => {
     let clean = tex;
     for (const [unicodeChar, latexCmd] of Object.entries(unicodeToLatexMap)) {
@@ -111,7 +128,7 @@ export const renderMathHtml = (html: string): string => {
                 .replace(/&quot;/g, '"')
                 .replace(/&apos;/g, "'");
             cleanTex = translateUnicodeToLatex(cleanTex);
-            const rendered = katex.renderToString(cleanTex, { displayMode: true, throwOnError: false });
+            const rendered = renderFormula(cleanTex, true);
 
             if (texDisplayCache.size >= MAX_TEX_CACHE_SIZE) {
                 const firstKey = texDisplayCache.keys().next().value;
@@ -140,7 +157,7 @@ export const renderMathHtml = (html: string): string => {
                 .replace(/&quot;/g, '"')
                 .replace(/&apos;/g, "'");
             cleanTex = translateUnicodeToLatex(cleanTex);
-            const rendered = katex.renderToString(cleanTex, { displayMode: false, throwOnError: false });
+            const rendered = renderFormula(cleanTex, false);
 
             if (texInlineCache.size >= MAX_TEX_CACHE_SIZE) {
                 const firstKey = texInlineCache.keys().next().value;

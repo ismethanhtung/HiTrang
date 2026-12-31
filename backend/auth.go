@@ -27,6 +27,10 @@ import (
 	"gorm.io/gorm"
 )
 
+// DefaultNewStudentPlan định nghĩa gói mặc định cấp cho học sinh mới đăng ký.
+// Tạm thời đặt là "basic" thay vì "nothing" (Free); đổi lại "nothing" khi cần hoàn nguyên.
+const DefaultNewStudentPlan = "basic"
+
 var (
 	jwtSecret     []byte
 	usernameRegex = regexp.MustCompile(`^[a-z0-9_.]{4,30}$`)
@@ -125,10 +129,17 @@ func AuthMiddleware(db *gorm.DB) gin.HandlerFunc {
 
 		// Check if this session was explicitly revoked
 		var sessionCount int64
-		db.Model(&UserSession{}).Where("user_id = ?", claims.UserID).Count(&sessionCount)
+		if err := db.Model(&UserSession{}).Where("user_id = ?", claims.UserID).Count(&sessionCount).Error; err != nil {
+			c.AbortWithStatusJSON(http.StatusServiceUnavailable, gin.H{"error": "Tạm thời chưa thể kiểm tra phiên đăng nhập"})
+			return
+		}
 		if sessionCount > 0 {
 			var sess UserSession
 			if err := db.Where("user_id = ? AND token_hash = ?", claims.UserID, tokenHash).First(&sess).Error; err != nil {
+				if !errors.Is(err, gorm.ErrRecordNotFound) {
+					c.AbortWithStatusJSON(http.StatusServiceUnavailable, gin.H{"error": "Tạm thời chưa thể kiểm tra phiên đăng nhập"})
+					return
+				}
 				c.JSON(http.StatusUnauthorized, gin.H{"error": "Phiên đăng nhập của thiết bị này đã bị đăng xuất"})
 				c.Abort()
 				return
@@ -236,12 +247,16 @@ func HandleRegister(db *gorm.DB) gin.HandlerFunc {
 		}
 
 		// 2. Create Profile
+		defaultPlan := "nothing"
+		if req.Role == "student" {
+			defaultPlan = DefaultNewStudentPlan
+		}
 		profile := Profile{
 			ID:       userID,
 			Name:     strings.TrimSpace(req.Name),
 			Username: cleanUsername,
 			Role:     req.Role,
-			Plan:     "nothing",
+			Plan:     defaultPlan,
 			Grade:    req.Grade,
 		}
 		if err := tx.Create(&profile).Error; err != nil {
@@ -1033,7 +1048,7 @@ func HandleGoogleOAuthLogin(db *gorm.DB) gin.HandlerFunc {
 					Name:      nameClean,
 					Username:  uniqueUsername,
 					Role:      "student",
-					Plan:      "nothing",
+					Plan:      DefaultNewStudentPlan,
 					AvatarURL: &avatarVal,
 				}
 				if err := tx.Create(&profile).Error; err != nil {
