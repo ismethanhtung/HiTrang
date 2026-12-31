@@ -17,7 +17,7 @@ import {
     ChevronRight,
     Clock,
 } from "lucide-react";
-import { renderMathHtml } from "../lib/math";
+import { normalizeMathFunctions, renderMathHtml } from "../lib/math";
 
 interface WordImporterProps {
     onQuestionsParsed: (
@@ -1155,14 +1155,7 @@ Lời giải: Vận tốc v(3) = 2*3 + 18 = 24.`;
         }
 
         // Clean control characters like \x0c (Form Feed) in the output LaTeX
-        let cleanedOut = out.replace(/\u000c/g, "\\f");
-
-        // Map common functions to LaTeX syntax (e.g., lim, sin, cos)
-        const funcs = ["lim", "sin", "cos", "tan", "log", "ln", "max", "min"];
-        for (const func of funcs) {
-            const regex = new RegExp(`\\b${func}\\b`, "g");
-            cleanedOut = cleanedOut.replace(regex, `\\${func}`);
-        }
+        const cleanedOut = normalizeMathFunctions(out.replace(/\u000c/g, "\\f"));
 
         return cleanedOut ? `$${cleanedOut}$` : "";
     };

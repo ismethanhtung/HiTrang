@@ -37,7 +37,7 @@ async function apiRequest<T = any>(path: string, options: RequestInit = {}): Pro
 
   if (!res.ok) {
     const errBody = await res.json().catch(() => ({}));
-    if (res.status === 401) {
+    if (res.status === 401 && headers.Authorization && headers.Authorization === getAuthHeader().Authorization) {
       if (!path.startsWith('/auth/login') && !path.startsWith('/auth/register')) {
         localStorage.removeItem('hitrang_token');
         localStorage.removeItem('hvt_user');
@@ -105,16 +105,12 @@ export async function getCurrentUser(): Promise<User | null> {
     return null;
   }
 
-  try {
-    const data = await apiRequest<User>('/auth/me');
-    return data;
-  } catch (err: any) {
-    console.warn('Lỗi đồng bộ session cũ:', err);
-    localStorage.removeItem('hitrang_token');
-    localStorage.removeItem('hvt_user');
-    localStorage.removeItem('hvt_submissions');
-    return null;
+  // Only a rejected session should clear credentials. Reloads can cancel fetch.
+  const user = await apiRequest<User>('/auth/me');
+  if (!user?.id) {
+    throw new Error('Phản hồi kiểm tra phiên không hợp lệ');
   }
+  return user;
 }
 
 export async function getAllProfiles(): Promise<User[]> {
@@ -487,6 +483,7 @@ export async function updateAvatarUrl(avatarUrl: string): Promise<string> {
 }
 
 export interface BugReport {
+  hasImage?: boolean;
   id: string;
   userId: string | null;
   reporterName: string;
@@ -499,11 +496,24 @@ export interface BugReport {
   email?: string | null;
 }
 
-export async function submitBugReport(reporterName: string, description: string): Promise<void> {
-  await apiRequest('/bugs', {
-    method: 'POST',
-    body: JSON.stringify({ reporterName, description })
+export async function submitBugReport(reporterName: string, description: string, image?: File | null): Promise<void> {
+  if (!image) {
+    await apiRequest('/bugs', { method: 'POST', body: JSON.stringify({ reporterName, description }) });
+    return;
+  }
+  const body = new FormData();
+  body.append('reporterName', reporterName);
+  body.append('description', description);
+  body.append('image', image);
+  await apiRequest('/bugs', { method: 'POST', body });
+}
+
+export async function getBugImage(id: string): Promise<Blob> {
+  const response = await fetch(`${API_BASE_URL}/admin/bugs/${encodeURIComponent(id)}/image`, {
+    headers: getAuthHeader(),
   });
+  if (!response.ok) throw new ApiError('Không thể tải ảnh', response.status);
+  return response.blob();
 }
 
 export async function getBugReports(): Promise<BugReport[]> {

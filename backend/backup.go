@@ -351,7 +351,7 @@ func PerformRestore(db *gorm.DB, zipReader *zip.Reader) error {
 		}
 		// 7. Bug Reports
 		if len(backup.BugReports) > 0 {
-			if err := tx.Create(&backup.BugReports).Error; err != nil {
+			if err := tx.CreateInBatches(&backup.BugReports, 1).Error; err != nil {
 				return fmt.Errorf("khôi phục bug_reports thất bại: %w", err)
 			}
 		}

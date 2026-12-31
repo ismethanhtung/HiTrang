@@ -132,6 +132,7 @@ type UserMonthlyStats struct {
 
 // BugReport represents bug_reports table
 type BugReport struct {
+	Image        []byte    `json:"image,omitempty" gorm:"type:mediumblob"`
 	ID           string    `json:"id" gorm:"primaryKey;type:varchar(36)"`
 	UserID       *string   `json:"userId" gorm:"column:user_id;type:varchar(36)"`
 	ReporterName string    `json:"reporterName" gorm:"column:reporter_name;type:varchar(255);not null"`

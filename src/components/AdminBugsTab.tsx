@@ -1,3 +1,4 @@
+import { BugImageViewer } from "./BugImage";
 import React, { useState, useMemo } from "react";
 import { BugReport, deleteBugReport } from "../lib/supabaseService";
 import { GoogleIcon, isUserGoogleAccount } from "./GoogleIcon";
@@ -455,6 +456,7 @@ export default function AdminBugsTab({
                                             <div className="line-clamp-2 max-w-xl whitespace-pre-wrap">
                                                 {details || report.description}
                                             </div>
+                                            {report.hasImage && <BugImageViewer id={report.id} />}
                                         </td>
 
                                         {/* Action */}
