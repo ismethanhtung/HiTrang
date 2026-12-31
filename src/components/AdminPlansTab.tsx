@@ -79,7 +79,7 @@ export default function AdminPlansTab({
     const [newUserRole, setNewUserRole] = useState<"admin" | "student">(
         "student",
     );
-    const [newUserPlan, setNewUserPlan] = useState<UserPlan>("basic");
+    const [newUserPlan, setNewUserPlan] = useState<UserPlan>("nothing");
     const [newUserGrade, setNewUserGrade] = useState<string>("");
 
     // Edit User state
@@ -285,8 +285,8 @@ export default function AdminPlansTab({
                 newUserRole,
                 newUserRole === "student" ? newUserGrade || null : null,
             );
-            // Update plan if selected plan differs from backend default
-            if (createdUser.plan !== newUserPlan) {
+            // If plan is not 'nothing', we need to update it
+            if (newUserPlan !== "nothing") {
                 await updateUserPlan(createdUser.id, newUserPlan);
             }
             alert("Tạo tài khoản thành công!");
@@ -295,7 +295,7 @@ export default function AdminPlansTab({
             setNewUserUsername("");
             setNewUserPassword("");
             setNewUserRole("student");
-            setNewUserPlan("basic");
+            setNewUserPlan("nothing");
             setNewUserGrade("");
             await fetchProfiles();
         } catch (err: any) {

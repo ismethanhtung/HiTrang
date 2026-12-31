@@ -45,19 +45,6 @@ import {
     getOverallLeaderboard,
 } from "../lib/supabaseService";
 
-// Keep KaTeX nodes and inline images mounted across countdown ticks.
-const QuestionContent = React.memo(function QuestionContent({
-    html,
-    className,
-    as: Tag = "span",
-}: {
-    html: string;
-    className?: string;
-    as?: "span" | "div";
-}) {
-    return <Tag className={className} dangerouslySetInnerHTML={{ __html: renderMathHtml(html) }} />;
-});
-
 const safeParseDate = (dateVal: any): Date => {
     if (!dateVal) return new Date(NaN);
     if (dateVal instanceof Date) return dateVal;
@@ -1856,7 +1843,7 @@ export default function StudentDashboard({
                 ) : activeQuiz && quizEntryPhase === "entry" ? (
                     <>
                         <div className="flex-1 flex items-center justify-center p-4 sm:p-6 bg-[#F9F8F6] dark:bg-bg-base overflow-y-auto min-h-0">
-                            <div className="w-full max-w-md lg:max-w-5xl flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-5 my-auto">
+                            <div className="w-full max-w-md lg:max-w-5xl flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-8 my-auto">
                                 {/* Cột 1: Bảng xếp hạng của bài thi — ẩn trên mobile, hiện từ lg */}
                                 <motion.div
                                     initial={{ opacity: 0, y: 15 }}
@@ -1866,7 +1853,7 @@ export default function StudentDashboard({
                                         delay: 0.1,
                                         ease: "easeOut",
                                     }}
-                                    className="hidden lg:flex lg:w-[420px] lg:min-h-[480px] shrink-0 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xs flex-col justify-between space-y-4"
+                                    className="hidden lg:flex lg:w-[420px] lg:min-h-[520px] shrink-0 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-none flex-col justify-between space-y-4"
                                 >
                                     <div className="space-y-4 flex-1 flex flex-col min-h-0">
                                         {/* Header BXH */}
@@ -2123,7 +2110,7 @@ export default function StudentDashboard({
                                                 </div>
                                             </div>
                                         ) : (
-                                            <div className="flex-1 flex flex-col items-center justify-center py-20 text-center text-slate-500 dark:text-slate-400 gap-2.5">
+                                            <div className="flex-1 flex flex-col items-center justify-center py-20 text-center text-slate-400 gap-2.5">
                                                 {/*<CircleSlash className="w-8 h-8 text-slate-300" />*/}
                                                 <span className="text-xs">
                                                     Chưa có ai hoàn thành đề thi
@@ -2132,7 +2119,7 @@ export default function StudentDashboard({
                                             </div>
                                         )}
                                     </div>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400 text-center border-t border-slate-50 pt-3 flex items-center justify-center gap-1.5">
+                                    <p className="text-[10px] text-slate-400 text-center italic border-t border-slate-50 pt-3 flex items-center justify-center gap-1.5">
                                         <img
                                             src="/icons/warn.png"
                                             alt=""
@@ -2153,23 +2140,23 @@ export default function StudentDashboard({
                                         duration: 0.3,
                                         ease: "easeOut",
                                     }}
-                                    className="w-full lg:w-[420px] lg:min-h-[480px] shrink-0 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-8 shadow-xs flex flex-col justify-between space-y-5 sm:space-y-6"
+                                    className="w-full lg:w-[420px] lg:min-h-[520px] shrink-0 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-8 shadow-xs flex flex-col justify-between space-y-5 sm:space-y-6"
                                 >
                                     <div className="space-y-6">
                                         {/* Quiz info header */}
                                         <div className="text-center space-y-3">
-                                            <h1 className="text-xl text-balance font-extrabold text-slate-900 dark:text-slate-100 tracking-tight leading-snug">
+                                            <h1 className="text-xl sm:text-xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight leading-snug">
                                                 {activeQuiz.title}
                                             </h1>
                                             {activeQuiz.description && (
-                                                <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                                                <p className="text-[12px] text-slate-500 dark:text-slate-400 leading-relaxed">
                                                     {activeQuiz.description}
                                                 </p>
                                             )}
                                         </div>
 
                                         {/* Meta info inline simplified */}
-                                        <div className="flex items-center justify-center gap-2 sm:gap-4 text-xs font-semibold text-slate-500 dark:text-slate-400 border-y border-slate-100 dark:border-slate-800 py-3.5">
+                                        <div className="flex items-center justify-center gap-6 text-xs font-semibold text-slate-500 dark:text-slate-400 border-y border-slate-100 dark:border-slate-800 py-3.5">
                                             <div className="flex items-center gap-1.5">
                                                 <Clock className="w-4 h-4 text-slate-400 dark:text-slate-500" />
                                                 <span>
@@ -2197,7 +2184,7 @@ export default function StudentDashboard({
                                         {/* Attempts & History Section */}
                                         <div className="space-y-4">
                                             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-                                                <h3 className="text-sm font-bold text-slate-700 dark:text-slate-400">
+                                                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-550 dark:text-slate-400">
                                                     Tiến trình làm bài
                                                 </h3>
                                                 <span className="text-xs font-extrabold text-slate-700 dark:text-slate-300 dark:bg-slate-800 px-2 py-0.5 rounded-md">
@@ -2279,7 +2266,7 @@ export default function StudentDashboard({
                                                     )}
                                                 </div>
                                             ) : (
-                                                <div className="text-center py-4 rounded-xl text-slate-500 dark:text-slate-400 text-xs leading-relaxed flex items-center justify-center gap-1.5">
+                                                <div className="text-center py-6 rounded-xl text-slate-400 text-xs italic flex items-center justify-center gap-1.5">
                                                     <img
                                                         src="/icons/lucky.gif"
                                                         alt="May mắn"
@@ -2324,7 +2311,7 @@ export default function StudentDashboard({
                                                         navigateReplace("/");
                                                     else onNavigate("/");
                                                 }}
-                                                className="basis-2/5 min-h-11 py-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-600 dark:text-slate-200 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-3xs cursor-pointer transition-colors"
+                                                className="flex-1 py-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-655 dark:text-slate-200 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-3xs cursor-pointer transition-colors"
                                             >
                                                 <ChevronLeft className="w-4 h-4" />
                                                 <span>Quay lại</span>
@@ -2369,10 +2356,10 @@ export default function StudentDashboard({
                                                 <button
                                                     type="button"
                                                     onClick={startQuizAttempt}
-                                                    className="flex-1 py-3 bg-brand-500 hover:bg-brand-600 dark:bg-brand-600 dark:hover:bg-brand-700 text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-xs active:scale-99 transition-all cursor-pointer"
+                                                    className="flex-1 py-3 bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-800 text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md shadow-brand-500/10 active:scale-99 transition-all cursor-pointer"
                                                 >
                                                     <span>Bắt đầu làm bài</span>
-                                                    <ArrowRight className="w-4 h-4" />
+                                                    <ArrowRight className="w-4 h-4 animate-pulse" />
                                                 </button>
                                             ) : (
                                                 <div className="flex-1 py-3 bg-slate-100 text-slate-400 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 cursor-not-allowed">
@@ -2398,8 +2385,7 @@ export default function StudentDashboard({
                         <button
                             type="button"
                             onClick={() => setShowMobileLeaderboardSheet(true)}
-                            aria-label="Mở bảng xếp hạng bài thi"
-                            className="fixed right-0 bottom-20 md:bottom-6 lg:hidden z-40 bg-amber-500 text-white py-3 pl-4.5 pr-2.5 rounded-l-full shadow-lg flex items-center justify-center hover:bg-amber-600 active:scale-95 transition-all border border-r-0 border-amber-400/30 min-w-[42px]"
+                            className="fixed right-0 top-1/2 -translate-y-1/2 lg:hidden z-40 bg-amber-500 text-white py-3 pl-4.5 pr-2.5 rounded-l-full shadow-lg flex items-center justify-center hover:bg-amber-600 active:scale-95 transition-all border border-r-0 border-amber-400/30 min-w-[42px]"
                         >
                             <Crown className="w-5 h-5 text-white drop-shadow" />
                         </button>
@@ -2690,7 +2676,7 @@ export default function StudentDashboard({
                                         <div
                                             className={`flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg border ${
                                                 timeLeft < 60
-                                                    ? "bg-rose-50 dark:bg-rose-950/40 border-rose-100 dark:border-rose-900/50 text-rose-600 dark:text-rose-400"
+                                                    ? "bg-rose-50 dark:bg-rose-950/40 border-rose-100 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 animate-pulse"
                                                     : "bg-brand-50 dark:bg-brand-900/30 border-brand-200 dark:border-brand-700/50 text-brand-700 dark:text-brand-300"
                                             } text-[10px] sm:text-xs font-black shrink-0`}
                                         >
@@ -2698,7 +2684,7 @@ export default function StudentDashboard({
                                                 <span className="hidden sm:inline">
                                                     Thời gian:{" "}
                                                 </span>
-                                                <span className="inline-block min-w-[5ch] text-center font-mono tabular-nums">{formatTime(timeLeft)}</span>
+                                                {formatTime(timeLeft)}
                                             </span>
                                         </div>
 
@@ -2807,7 +2793,13 @@ export default function StudentDashboard({
                                                           )
                                                         : currentQuestion.text;
                                                 return (
-                                                    <QuestionContent html={cleanedText} />
+                                                    <span
+                                                        dangerouslySetInnerHTML={{
+                                                            __html: renderMathHtml(
+                                                                cleanedText,
+                                                            ),
+                                                        }}
+                                                    />
                                                 );
                                             })()}
                                         </h3>
@@ -2864,7 +2856,14 @@ export default function StudentDashboard({
                                                                                         idx,
                                                                                 )}
                                                                             </span>
-                                                                            <QuestionContent className="flex-1 [&_p]:inline [&_p]:m-0 [&_p]:p-0 [&_.katex-display]:m-0 [&_.katex-display]:inline-block" html={option} />
+                                                                            <span
+                                                                                className="flex-1 [&_p]:inline [&_p]:m-0 [&_p]:p-0 [&_.katex-display]:m-0 [&_.katex-display]:inline-block"
+                                                                                dangerouslySetInnerHTML={{
+                                                                                    __html: renderMathHtml(
+                                                                                        option,
+                                                                                    ),
+                                                                                }}
+                                                                            />
                                                                         </div>
                                                                     </button>
                                                                 );
@@ -2922,7 +2921,14 @@ export default function StudentDashboard({
 
                                                                                 )
                                                                             </span>
-                                                                            <QuestionContent as="div" className="flex-1 min-w-0 [&_p]:inline [&_p]:m-0 [&_p]:p-0 [&_.katex-display]:my-1 [&_.katex-display]:overflow-x-auto" html={cleanedOption} />
+                                                                            <div
+                                                                                className="flex-1 min-w-0 [&_p]:inline [&_p]:m-0 [&_p]:p-0 [&_.katex-display]:my-1 [&_.katex-display]:overflow-x-auto"
+                                                                                dangerouslySetInnerHTML={{
+                                                                                    __html: renderMathHtml(
+                                                                                        cleanedOption,
+                                                                                    ),
+                                                                                }}
+                                                                            />
                                                                         </div>
                                                                         <div className="shrink-0 flex items-center justify-end sm:justify-center gap-1.5 self-end sm:self-auto">
                                                                             <button

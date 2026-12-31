@@ -1,4 +1,3 @@
-import { BugImageInput } from "./components/BugImage";
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Quiz, Submission, User } from "./types";
@@ -257,6 +256,7 @@ export default function App() {
         const saved = localStorage.getItem("hvt_user");
         if (!token || !saved) {
             localStorage.removeItem("hvt_user");
+            localStorage.removeItem("hitrang_token");
             return null;
         }
         try {
@@ -283,8 +283,6 @@ export default function App() {
     const [bugTitle, setBugTitle] = useState<string>("");
     const [bugSenderName, setBugSenderName] = useState<string>("");
     const [bugContent, setBugContent] = useState<string>("");
-    const [bugImage, setBugImage] = useState<File | null>(null);
-    const [sendingBug, setSendingBug] = useState(false);
     const [bugSubmitted, setBugSubmitted] = useState<boolean>(false);
     const [settingsInitialTab, setSettingsInitialTab] = useState<
         "profile" | "history" | "notifications"
@@ -454,7 +452,7 @@ export default function App() {
                 // Wait for local session token recovery to load auth headers
                 await initializeSession();
 
-                const sessionToken = localStorage.getItem("hitrang_token");
+                const hasToken = !!localStorage.getItem("hitrang_token");
                 const savedUserStr = localStorage.getItem("hvt_user");
                 let parsedUser: User | null = null;
                 if (savedUserStr) {
@@ -463,7 +461,7 @@ export default function App() {
                     } catch (e) {}
                 }
 
-                if (sessionToken && parsedUser) {
+                if (hasToken && parsedUser) {
                     const userGrade =
                         parsedUser.role === "student"
                             ? parsedUser.grade || "10"
@@ -483,7 +481,10 @@ export default function App() {
                                 console.warn("Lỗi tải đề thi:", e);
                                 return [] as Quiz[];
                             }),
-                            getCurrentUser(),
+                            getCurrentUser().catch((e) => {
+                                console.warn("Lỗi đồng bộ user:", e);
+                                return null;
+                            }),
                             getSubmissions(
                                 parsedUser.role,
                                 parsedUser.id,
@@ -506,7 +507,6 @@ export default function App() {
                         if (dbLeaderboard) {
                             setPrefetchedLeaderboard(dbLeaderboard);
                         }
-                        if (localStorage.getItem("hitrang_token") !== sessionToken) return;
                         if (currentUser) {
                             setUser(currentUser);
                             localStorage.setItem(
@@ -521,6 +521,7 @@ export default function App() {
                         } else {
                             setUser(null);
                             localStorage.removeItem("hvt_user");
+                            localStorage.removeItem("hitrang_token");
                             localStorage.removeItem("hvt_submissions");
                             if (window.location.pathname.startsWith("/admin")) {
                                 window.history.pushState(null, "", "/");
@@ -534,7 +535,10 @@ export default function App() {
                                     console.warn("Lỗi tải đề thi:", e);
                                     return [] as Quiz[];
                                 }),
-                                getCurrentUser(),
+                                getCurrentUser().catch((e) => {
+                                    console.warn("Lỗi đồng bộ user:", e);
+                                    return null;
+                                }),
                                 getSubmissions(
                                     parsedUser.role,
                                     parsedUser.id,
@@ -550,7 +554,6 @@ export default function App() {
                         if (dbSubmissions && dbSubmissions.length > 0) {
                             setSubmissions(dbSubmissions);
                         }
-                        if (localStorage.getItem("hitrang_token") !== sessionToken) return;
                         if (currentUser) {
                             setUser(currentUser);
                             localStorage.setItem(
@@ -565,6 +568,7 @@ export default function App() {
                         } else {
                             setUser(null);
                             localStorage.removeItem("hvt_user");
+                            localStorage.removeItem("hitrang_token");
                             localStorage.removeItem("hvt_submissions");
                             if (window.location.pathname.startsWith("/admin")) {
                                 window.history.pushState(null, "", "/");
@@ -580,14 +584,16 @@ export default function App() {
                             console.warn("Lỗi tải đề thi:", e);
                             return [] as Quiz[];
                         }),
-                        getCurrentUser(),
+                        getCurrentUser().catch((e) => {
+                            console.warn("Lỗi đồng bộ user:", e);
+                            return null;
+                        }),
                     ]);
 
                     if (dbQuizzes && dbQuizzes.length > 0) {
                         setQuizzes(dbQuizzes);
                     }
 
-                    if (localStorage.getItem("hitrang_token") !== sessionToken) return;
                     if (currentUser) {
                         setUser(currentUser);
                         localStorage.setItem(
@@ -602,6 +608,7 @@ export default function App() {
                     } else {
                         setUser(null);
                         localStorage.removeItem("hvt_user");
+                        localStorage.removeItem("hitrang_token");
                         localStorage.removeItem("hvt_submissions");
                         if (window.location.pathname.startsWith("/admin")) {
                             window.history.pushState(null, "", "/");
@@ -1622,8 +1629,6 @@ export default function App() {
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.2 }}
                             onClick={() => {
-                                if (sendingBug) return;
-                                setBugImage(null);
                                 setGlobalBugModalOpen(false);
                                 setBugSubmitted(false);
                             }}
@@ -1654,8 +1659,6 @@ export default function App() {
                             <button
                                 type="button"
                                 onClick={() => {
-                                    if (sendingBug) return;
-                                    setBugImage(null);
                                     setGlobalBugModalOpen(false);
                                     setBugSubmitted(false);
                                 }}
@@ -1665,7 +1668,7 @@ export default function App() {
                                 <X className="w-3.5 h-3.5" />
                             </button>
 
-                            <div className="relative max-h-[88dvh] overflow-y-auto rounded-3xl p-6">
+                            <div className="relative overflow-hidden rounded-3xl p-6">
                                 {/* Subtle Fading Dot-Grid Texture */}
                                 <div
                                     aria-hidden="true"
@@ -1735,23 +1738,18 @@ export default function App() {
                                             onSubmit={async (e) => {
                                                 e.preventDefault();
                                                 if (
-                                                    sendingBug || !bugTitle.trim() ||
+                                                    !bugTitle.trim() ||
                                                     !bugContent.trim()
                                                 ) {
                                                     return;
                                                 }
                                                 try {
-                                                    setSendingBug(true);
                                                     const fullDesc = `Tiêu đề: ${bugTitle.trim()}\n\nChi tiết: ${bugContent.trim()}`;
                                                     await submitBugReport(
                                                         bugSenderName.trim() ||
                                                             "Ẩn danh",
                                                         fullDesc,
-                                                        bugImage,
                                                     );
-                                                    setBugImage(null);
-                                                    setBugTitle("");
-                                                    setBugContent("");
                                                     setBugSubmitted(true);
                                                 } catch (err: any) {
                                                     alert(
@@ -1759,8 +1757,6 @@ export default function App() {
                                                             (err.message ||
                                                                 err),
                                                     );
-                                                } finally {
-                                                    setSendingBug(false);
                                                 }
                                             }}
                                             className="space-y-4"
@@ -1847,8 +1843,6 @@ export default function App() {
                                                 </div>
                                             </div>
 
-                                            <BugImageInput image={bugImage} onChange={setBugImage} />
-
                                             {/* Lời cảm ơn */}
                                             <p className="font-note text-sm text-slate-500 dark:text-slate-400 text-left flex items-center gap-1.5">
                                                 <img
@@ -1865,10 +1859,9 @@ export default function App() {
                                             <div className="pt-1">
                                                 <button
                                                     type="submit"
-                                                    disabled={sendingBug}
                                                     className="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-sm font-bold transition-all duration-200 hover:scale-[1.01] active:scale-[0.98] cursor-pointer"
                                                 >
-                                                    {sendingBug ? "Đang gửi…" : "Gửi báo cáo"}
+                                                    Gửi báo cáo
                                                 </button>
                                             </div>
                                         </form>
